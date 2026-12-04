@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>OutputSelector</class>
+ <widget class="QWidget" name="OutputSelector">
+  <layout class="QHBoxLayout" name="layout">
+   <item>
+    <widget class="QLabel" name="etichetta">
+     <property name="text"><string>Destinazione:</string></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="path">
+     <property name="maximumSize"><size><width>280</width><height>16777215</height></size></property>
+     <property name="text"><string/></property>
+     <property name="wordWrap"><bool>false</bool></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="scegli">
+     <property name="text"><string>Scegli cartella</string></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="ripristina">
+     <property name="text"><string>Ripristina predefinita</string></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,182 @@
+{
+  "nome": "classe esempio",
+  "tipo": "completa",
+  "alunni": [
+    {
+      "cognome": "Fontana",
+      "nome": "Simone",
+      "categoria": "No",
+      "compensative": [],
+      "dispensative": []
+    },
+    {
+      "cognome": "De Santis",
+      "nome": "Valentina",
+      "categoria": "No",
+      "compensative": [],
+      "dispensative": []
+    },
+    {
+      "cognome": "Rossi",
+      "nome": "Martina",
+      "categoria": "BES",
+      "compensative": [
+        "A",
+        "E"
+      ],
+      "dispensative": [
+        "L",
+        "S"
+      ]
+    },
+    {
+      "cognome": "Greco",
+      "nome": "Camilla",
+      "categoria": "No",
+      "compensative": [],
+      "dispensative": []
+    },
+    {
+      "cognome": "Moretti",
+      "nome": "Sara",
+      "categoria": "No",
+      "compensative": [],
+      "dispensative": []
+    },
+    {
+      "cognome": "Lombardi",
+      "nome": "Filippo",
+      "categoria": "No",
+      "compensative": [],
+      "dispensative": []
+    },
+    {
+      "cognome": "Moretti",
+      "nome": "Giulia",
+      "categoria": "BES",
+      "compensative": [
+        "K",
+        "F"
+      ],
+      "dispensative": [
+        "R",
+        "U"
+      ]
+    },
+    {
+      "cognome": "Rinaldi",
+      "nome": "Beatrice",
+      "categoria": "No",
+      "compensative": [],
+      "dispensative": []
+    },
+    {
+      "cognome": "Coppola",
+      "nome": "Camilla",
+      "categoria": "DSA",
+      "compensative": [
+        "G",
+        "K"
+      ],
+      "dispensative": [
+        "L",
+        "T"
+      ]
+    },
+    {
+      "cognome": "Coppola",
+      "nome": "Beatrice",
+      "categoria": "DSA",
+      "compensative": [
+        "I",
+        "E"
+      ],
+      "dispensative": [
+        "P",
+        "U"
+      ]
+    },
+    {
+      "cognome": "Rossi",
+      "nome": "Elena",
+      "categoria": "No",
+      "compensative": [],
+      "dispensative": []
+    },
+    {
+      "cognome": "De Santis",
+      "nome": "Martina",
+      "categoria": "No",
+      "compensative": [],
+      "dispensative": []
+    },
+    {
+      "cognome": "Gentile",
+      "nome": "Federica",
+      "categoria": "No",
+      "compensative": [],
+      "dispensative": []
+    },
+    {
+      "cognome": "Bruno",
+      "nome": "Davide",
+      "categoria": "No",
+      "compensative": [],
+      "dispensative": []
+    },
+    {
+      "cognome": "Lombardo",
+      "nome": "Marco",
+      "categoria": "No",
+      "compensative": [],
+      "dispensative": []
+    },
+    {
+      "cognome": "Longo",
+      "nome": "Nicola",
+      "categoria": "DSA",
+      "compensative": [
+        "K",
+        "I"
+      ],
+      "dispensative": [
+        "T",
+        "P"
+      ]
+    },
+    {
+      "cognome": "Marino",
+      "nome": "Matteo",
+      "categoria": "No",
+      "compensative": [],
+      "dispensative": []
+    },
+    {
+      "cognome": "Longo",
+      "nome": "Filippo",
+      "categoria": "PEI",
+      "compensative": [
+        "I",
+        "C"
+      ],
+      "dispensative": [
+        "R",
+        "L"
+      ]
+    },
+    {
+      "cognome": "Bruno",
+      "nome": "Elena",
+      "categoria": "No",
+      "compensative": [],
+      "dispensative": []
+    },
+    {
+      "cognome": "D'Angelo",
+      "nome": "Giulia",
+      "categoria": "No",
+      "compensative": [],
+      "dispensative": []
+    }
+  ]
+}

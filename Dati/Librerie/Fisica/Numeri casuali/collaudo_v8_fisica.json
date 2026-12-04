@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.0",
+  "library": {
+    "id": "collaudo_v8_fisica",
+    "name": "collaudo_v8_fisica",
+    "description": "Libreria di collaudo V8 - sola fisica: 15 tipologie, un generatore ciascuna."
+  },
+  "exercises": [
+    {
+      "id": "collaudo_v8_fisica.livellobase.es1",
+      "name": "fis_F01: Piano orizzontale senza attrito",
+      "level": "livellobase",
+      "description": "Collaudo V8 - fis_F01: Piano orizzontale senza attrito. Dati casuali a ogni generazione.",
+      "parameters": [],
+      "fields": [],
+      "source": {
+        "file": "Dati/Librerie/Fisica/Numeri casuali/collaudo_v8_fisica.json",
+        "symbol": "es1"
+      },
+      "generator": {
+        "language": "python",
+        "entry_point": "es1",
+        "code": "from metodi.collaudo_v8_fisica import fis_f01\n\ndef es1():\n    return fis_f01()\n",
+        "dependencies": [
+          {
+            "module": "metodi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "collaudo_v8_fisica.livellobase.es2",
+      "name": "fis_F02: Piano orizzontale con attrito dinamico",
+      "level": "livellobase",
+      "description": "Collaudo V8 - fis_F02: Piano orizzontale con attrito dinamico. Dati casuali a ogni generazione.",
+      "parameters": [],
+      "fields": [],
+      "source": {
+        "file": "Dati/Librerie/Fisica/Numeri casuali/collaudo_v8_fisica.json",
+        "symbol": "es2"
+      },
+      "generator": {
+        "language": "python",
+        "entry_point": "es2",
+        "code": "from metodi.collaudo_v8_fisica import fis_f02\n\ndef es2():\n    return fis_f02()\n",
+        "dependencies": [
+          {
+            "module": "metodi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "collaudo_v8_fisica.livellobase.es3",
+      "name": "fis_F03: Forza inclinata verso l'alto con attrito",
+      "level": "livellobase",
+      "description": "Collaudo V8 - fis_F03: Forza inclinata verso l'alto con attrito. Dati casuali a ogni generazione.",
+      "parameters": [],
+      "fields": [],
+      "source": {
+        "file": "Dati/Librerie/Fisica/Numeri casuali/collaudo_v8_fisica.json",
+        "symbol": "es3"
+      },
+      "generator": {
+        "language": "python",
+        "entry_point": "es3",
+        "code": "from metodi.collaudo_v8_fisica import fis_f03\n\ndef es3():\n    return fis_f03()\n",
+        "dependencies": [
+          {
+            "module": "metodi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "collaudo_v8_fisica.livellobase.es4",
+      "name": "fis_F04: Forza inclinata verso il basso con attrito",
+      "level": "livellobase",
+      "description": "Collaudo V8 - fis_F04: Forza inclinata verso il basso con attrito. Dati casuali a ogni generazione.",
+      "parameters": [],
+      "fields": [],
+      "source": {
+        "file": "Dati/Librerie/Fisica/Numeri casuali/collaudo_v8_fisica.json",
+        "symbol": "es4"
+      },
+      "generator": {
+        "language": "python",
+        "entry_point": "es4",
+        "code": "from metodi.collaudo_v8_fisica import fis_f04\n\ndef es4():\n    return fis_f04()\n",
+        "dependencies": [
+          {
+            "module": "metodi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "collaudo_v8_fisica.livellobase.es5",
+      "name": "fis_F05: Macchina di Atwood con masse diverse",
+      "level": "livellobase",
+      "description": "Collaudo V8 - fis_F05: Macchina di Atwood con masse diverse. Dati casuali a ogni generazione.",
+      "parameters": [],
+      "fields": [],
+      "source": {
+        "file": "Dati/Librerie/Fisica/Numeri casuali/collaudo_v8_fisica.json",
+        "symbol": "es5"
+      },
+      "generator": {
+        "language": "python",
+        "entry_point": "es5",
+        "code": "from metodi.collaudo_v8_fisica import fis_f05\n\ndef es5():\n    return fis_f05()\n",
+        "dependencies": [
+          {
+            "module": "metodi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "collaudo_v8_fisica.livellobase.es6",
+      "name": "fis_F06: Macchina di Atwood con masse uguali",
+      "level": "livellobase",
+      "description": "Collaudo V8 - fis_F06: Macchina di Atwood con masse uguali. Dati casuali a ogni generazione.",
+      "parameters": [],
+      "fields": [],
+      "source": {
+        "file": "Dati/Librerie/Fisica/Numeri casuali/collaudo_v8_fisica.json",
+        "symbol": "es6"
+      },
+      "generator": {
+        "language": "python",
+        "entry_point": "es6",
+        "code": "from metodi.collaudo_v8_fisica import fis_f06\n\ndef es6():\n    return fis_f06()\n",
+        "dependencies": [
+          {
+            "module": "metodi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "collaudo_v8_fisica.livellobase.es7",
+      "name": "fis_F07: Tavolo e massa sospesa senza attrito",
+      "level": "livellobase",
+      "description": "Collaudo V8 - fis_F07: Tavolo e massa sospesa senza attrito. Dati casuali a ogni generazione.",
+      "parameters": [],
+      "fields": [],
+      "source": {
+        "file": "Dati/Librerie/Fisica/Numeri casuali/collaudo_v8_fisica.json",
+        "symbol": "es7"
+      },
+      "generator": {
+        "language": "python",
+        "entry_point": "es7",
+        "code": "from metodi.collaudo_v8_fisica import fis_f07\n\ndef es7():\n    return fis_f07()\n",
+        "dependencies": [
+          {
+            "module": "metodi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "collaudo_v8_fisica.livellobase.es8",
+      "name": "fis_F08: Tavolo e massa sospesa con attrito",
+      "level": "livellobase",
+      "description": "Collaudo V8 - fis_F08: Tavolo e massa sospesa con attrito. Dati casuali a ogni generazione.",
+      "parameters": [],
+      "fields": [],
+      "source": {
+        "file": "Dati/Librerie/Fisica/Numeri casuali/collaudo_v8_fisica.json",
+        "symbol": "es8"
+      },
+      "generator": {
+        "language": "python",
+        "entry_point": "es8",
+        "code": "from metodi.collaudo_v8_fisica import fis_f08\n\ndef es8():\n    return fis_f08()\n",
+        "dependencies": [
+          {
+            "module": "metodi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "collaudo_v8_fisica.livellobase.es9",
+      "name": "fis_F09: Due corpi su piano orizzontale senza attrito",
+      "level": "livellobase",
+      "description": "Collaudo V8 - fis_F09: Due corpi su piano orizzontale senza attrito. Dati casuali a ogni generazione.",
+      "parameters": [],
+      "fields": [],
+      "source": {
+        "file": "Dati/Librerie/Fisica/Numeri casuali/collaudo_v8_fisica.json",
+        "symbol": "es9"
+      },
+      "generator": {
+        "language": "python",
+        "entry_point": "es9",
+        "code": "from metodi.collaudo_v8_fisica import fis_f09\n\ndef es9():\n    return fis_f09()\n",
+        "dependencies": [
+          {
+            "module": "metodi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "collaudo_v8_fisica.livellobase.es10",
+      "name": "fis_F10: Due corpi su piano orizzontale con attrito",
+      "level": "livellobase",
+      "description": "Collaudo V8 - fis_F10: Due corpi su piano orizzontale con attrito. Dati casuali a ogni generazione.",
+      "parameters": [],
+      "fields": [],
+      "source": {
+        "file": "Dati/Librerie/Fisica/Numeri casuali/collaudo_v8_fisica.json",
+        "symbol": "es10"
+      },
+      "generator": {
+        "language": "python",
+        "entry_point": "es10",
+        "code": "from metodi.collaudo_v8_fisica import fis_f10\n\ndef es10():\n    return fis_f10()\n",
+        "dependencies": [
+          {
+            "module": "metodi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "collaudo_v8_fisica.livellobase.es11",
+      "name": "fis_F11: Piano inclinato senza attrito",
+      "level": "livellobase",
+      "description": "Collaudo V8 - fis_F11: Piano inclinato senza attrito. Dati casuali a ogni generazione.",
+      "parameters": [],
+      "fields": [],
+      "source": {
+        "file": "Dati/Librerie/Fisica/Numeri casuali/collaudo_v8_fisica.json",
+        "symbol": "es11"
+      },
+      "generator": {
+        "language": "python",
+        "entry_point": "es11",
+        "code": "from metodi.collaudo_v8_fisica import fis_f11\n\ndef es11():\n    return fis_f11()\n",
+        "dependencies": [
+          {
+            "module": "metodi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "collaudo_v8_fisica.livellobase.es12",
+      "name": "fis_F12: Piano inclinato con attrito in discesa",
+      "level": "livellobase",
+      "description": "Collaudo V8 - fis_F12: Piano inclinato con attrito in discesa. Dati casuali a ogni generazione.",
+      "parameters": [],
+      "fields": [],
+      "source": {
+        "file": "Dati/Librerie/Fisica/Numeri casuali/collaudo_v8_fisica.json",
+        "symbol": "es12"
+      },
+      "generator": {
+        "language": "python",
+        "entry_point": "es12",
+        "code": "from metodi.collaudo_v8_fisica import fis_f12\n\ndef es12():\n    return fis_f12()\n",
+        "dependencies": [
+          {
+            "module": "metodi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "collaudo_v8_fisica.livellobase.es13",
+      "name": "fis_F13: Piano inclinato con attrito in salita",
+      "level": "livellobase",
+      "description": "Collaudo V8 - fis_F13: Piano inclinato con attrito in salita. Dati casuali a ogni generazione.",
+      "parameters": [],
+      "fields": [],
+      "source": {
+        "file": "Dati/Librerie/Fisica/Numeri casuali/collaudo_v8_fisica.json",
+        "symbol": "es13"
+      },
+      "generator": {
+        "language": "python",
+        "entry_point": "es13",
+        "code": "from metodi.collaudo_v8_fisica import fis_f13\n\ndef es13():\n    return fis_f13()\n",
+        "dependencies": [
+          {
+            "module": "metodi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "collaudo_v8_fisica.livellobase.es14",
+      "name": "fis_F14: Ascensore in salita",
+      "level": "livellobase",
+      "description": "Collaudo V8 - fis_F14: Ascensore in salita. Dati casuali a ogni generazione.",
+      "parameters": [],
+      "fields": [],
+      "source": {
+        "file": "Dati/Librerie/Fisica/Numeri casuali/collaudo_v8_fisica.json",
+        "symbol": "es14"
+      },
+      "generator": {
+        "language": "python",
+        "entry_point": "es14",
+        "code": "from metodi.collaudo_v8_fisica import fis_f14\n\ndef es14():\n    return fis_f14()\n",
+        "dependencies": [
+          {
+            "module": "metodi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "collaudo_v8_fisica.livellobase.es15",
+      "name": "fis_F15: Ascensore in discesa",
+      "level": "livellobase",
+      "description": "Collaudo V8 - fis_F15: Ascensore in discesa. Dati casuali a ogni generazione.",
+      "parameters": [],
+      "fields": [],
+      "source": {
+        "file": "Dati/Librerie/Fisica/Numeri casuali/collaudo_v8_fisica.json",
+        "symbol": "es15"
+      },
+      "generator": {
+        "language": "python",
+        "entry_point": "es15",
+        "code": "from metodi.collaudo_v8_fisica import fis_f15\n\ndef es15():\n    return fis_f15()\n",
+        "dependencies": [
+          {
+            "module": "metodi"
+          }
+        ]
+      }
+    }
+  ]
+}

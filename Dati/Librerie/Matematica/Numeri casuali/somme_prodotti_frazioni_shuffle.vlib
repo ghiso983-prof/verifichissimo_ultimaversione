@@ -1,0 +1,219 @@
+LIBRERIA somme_prodotti_frazioni_shuffle
+  NOME "Somme e prodotti di frazioni (mescolati)"
+  DESCRIZIONE "Espressioni numeriche con somme di frazioni, prodotti e parentesi con ordine casuale degli addendi e dei fattori, denominatori controllati da max_den."
+  VERSIONE 1
+
+  METODI ESTERNI
+    METODO calcolo_totale DA metodi.calcoli
+    METODO genera_espressione DA metodi.generazione
+    METODO genera_annidata DA metodi.generazione
+    METODO shuffle_espressione DA metodi.generazione
+    METODO svolgimento_passo_passo DA metodi.svolgimento
+    METODO svolgimento_stesso_livello DA metodi.svolgimento
+    METODO mostra_espressione DA metodi.visualizzazione
+    METODO mat DA metodi.visualizzazione
+    METODO riga DA metodi.visualizzazione
+    METODO mn DA metodi.visualizzazione
+  FINE METODI ESTERNI
+
+  ESERCIZIO Calcolo immediato
+    DESCRIZIONE "Calcola un'espressione con somme di frazioni e prodotti di frazioni."
+    LIVELLO livellobase
+    DATI
+      annidata = false
+      modalita = "totale"
+      tipo_numero = "frazioni"
+      mescola = true
+      max_den = 60
+    FINE DATI
+    CODICE
+def genera(dati):
+    vettore = genera_annidata(tipo_numero=dati["tipo_numero"], max_den=dati["max_den"]) if dati["annidata"] else genera_espressione(tipo_numero=dati["tipo_numero"], max_den=dati["max_den"])
+    if dati["mescola"]:
+        vettore = shuffle_espressione(vettore)
+    risultato = calcolo_totale(vettore)
+    testo = "<p>Calcola: " + mostra_espressione(vettore) + "</p>"
+    soluzione = "<p>Risultato: " + mat(riga(mn(risultato))) + "</p>"
+    return [testo, soluzione, str(risultato)]
+FINE CODICE
+  FINE ESERCIZIO
+
+  ESERCIZIO Priorità delle operazioni
+    DESCRIZIONE "Svolgi per livelli un'espressione con somme di frazioni e prodotti."
+    LIVELLO livellobase
+    DATI
+      annidata = false
+      modalita = "livelli"
+      tipo_numero = "frazioni"
+      mescola = true
+      max_den = 60
+    FINE DATI
+    CODICE
+def genera(dati):
+    import math
+    vettore = genera_annidata(tipo_numero=dati["tipo_numero"], max_den=dati["max_den"]) if dati["annidata"] else genera_espressione(tipo_numero=dati["tipo_numero"], max_den=dati["max_den"])
+    if dati["mescola"]:
+        vettore = shuffle_espressione(vettore)
+    risultato = calcolo_totale(vettore)
+    testo = "<p>Calcola: " + mostra_espressione(vettore) + "</p>"
+    corrente = vettore
+    passaggi = ["<p>" + mostra_espressione(corrente) + "</p>"]
+    while not (
+        len(corrente) == 1
+        and not corrente[0].get("barrato")
+        and (
+            corrente[0]["tipo"] == "numero"
+            or (
+                corrente[0]["tipo"] == "frac"
+                and corrente[0]["d"] > 1
+                and math.gcd(abs(corrente[0]["n"]), corrente[0]["d"]) == 1
+            )
+        )
+    ):
+        corrente = svolgimento_stesso_livello(corrente)
+        passaggi.append("<p>" + mostra_espressione(corrente) + "</p>")
+    soluzione = "".join(passaggi) + "<p>Risultato: " + mat(riga(mn(risultato))) + "</p>"
+    return [testo, soluzione, str(risultato)]
+FINE CODICE
+  FINE ESERCIZIO
+
+  ESERCIZIO Calcolo passo passo
+    DESCRIZIONE "Svolgi un'espressione mostrando una sola operazione per passaggio."
+    LIVELLO livellobase
+    DATI
+      annidata = false
+      modalita = "passo"
+      tipo_numero = "frazioni"
+      mescola = true
+      max_den = 60
+    FINE DATI
+    CODICE
+def genera(dati):
+    import math
+    vettore = genera_annidata(tipo_numero=dati["tipo_numero"], max_den=dati["max_den"]) if dati["annidata"] else genera_espressione(tipo_numero=dati["tipo_numero"], max_den=dati["max_den"])
+    if dati["mescola"]:
+        vettore = shuffle_espressione(vettore)
+    risultato = calcolo_totale(vettore)
+    testo = "<p>Calcola: " + mostra_espressione(vettore) + "</p>"
+    corrente = vettore
+    passaggi = ["<p>" + mostra_espressione(corrente) + "</p>"]
+    while not (
+        len(corrente) == 1
+        and not corrente[0].get("barrato")
+        and (
+            corrente[0]["tipo"] == "numero"
+            or (
+                corrente[0]["tipo"] == "frac"
+                and corrente[0]["d"] > 1
+                and math.gcd(abs(corrente[0]["n"]), corrente[0]["d"]) == 1
+            )
+        )
+    ):
+        corrente = svolgimento_passo_passo(corrente)
+        passaggi.append("<p>" + mostra_espressione(corrente) + "</p>")
+    soluzione = "".join(passaggi) + "<p>Risultato: " + mat(riga(mn(risultato))) + "</p>"
+    return [testo, soluzione, str(risultato)]
+FINE CODICE
+  FINE ESERCIZIO
+
+  ESERCIZIO Calcolo con parentesi
+    DESCRIZIONE "Calcola un'espressione che contiene una parentesi con somme e prodotti di frazioni."
+    LIVELLO livellobase
+    DATI
+      annidata = true
+      modalita = "totale"
+      tipo_numero = "frazioni"
+      mescola = true
+      max_den = 60
+    FINE DATI
+    CODICE
+def genera(dati):
+    vettore = genera_annidata(tipo_numero=dati["tipo_numero"], max_den=dati["max_den"]) if dati["annidata"] else genera_espressione(tipo_numero=dati["tipo_numero"], max_den=dati["max_den"])
+    if dati["mescola"]:
+        vettore = shuffle_espressione(vettore)
+    risultato = calcolo_totale(vettore)
+    testo = "<p>Calcola: " + mostra_espressione(vettore) + "</p>"
+    soluzione = "<p>Risultato: " + mat(riga(mn(risultato))) + "</p>"
+    return [testo, soluzione, str(risultato)]
+FINE CODICE
+  FINE ESERCIZIO
+
+  ESERCIZIO Parentesi e priorità
+    DESCRIZIONE "Svolgi per livelli un'espressione con somme, prodotti e una parentesi di frazioni."
+    LIVELLO livellobase
+    DATI
+      annidata = true
+      modalita = "livelli"
+      tipo_numero = "frazioni"
+      mescola = true
+      max_den = 60
+    FINE DATI
+    CODICE
+def genera(dati):
+    import math
+    vettore = genera_annidata(tipo_numero=dati["tipo_numero"], max_den=dati["max_den"]) if dati["annidata"] else genera_espressione(tipo_numero=dati["tipo_numero"], max_den=dati["max_den"])
+    if dati["mescola"]:
+        vettore = shuffle_espressione(vettore)
+    risultato = calcolo_totale(vettore)
+    testo = "<p>Calcola: " + mostra_espressione(vettore) + "</p>"
+    corrente = vettore
+    passaggi = ["<p>" + mostra_espressione(corrente) + "</p>"]
+    while not (
+        len(corrente) == 1
+        and not corrente[0].get("barrato")
+        and (
+            corrente[0]["tipo"] == "numero"
+            or (
+                corrente[0]["tipo"] == "frac"
+                and corrente[0]["d"] > 1
+                and math.gcd(abs(corrente[0]["n"]), corrente[0]["d"]) == 1
+            )
+        )
+    ):
+        corrente = svolgimento_stesso_livello(corrente)
+        passaggi.append("<p>" + mostra_espressione(corrente) + "</p>")
+    soluzione = "".join(passaggi) + "<p>Risultato: " + mat(riga(mn(risultato))) + "</p>"
+    return [testo, soluzione, str(risultato)]
+FINE CODICE
+  FINE ESERCIZIO
+
+  ESERCIZIO Parentesi passo passo
+    DESCRIZIONE "Svolgi un'espressione con parentesi mostrando una sola operazione per passaggio."
+    LIVELLO livellobase
+    DATI
+      annidata = true
+      modalita = "passo"
+      tipo_numero = "frazioni"
+      mescola = true
+      max_den = 60
+    FINE DATI
+    CODICE
+def genera(dati):
+    import math
+    vettore = genera_annidata(tipo_numero=dati["tipo_numero"], max_den=dati["max_den"]) if dati["annidata"] else genera_espressione(tipo_numero=dati["tipo_numero"], max_den=dati["max_den"])
+    if dati["mescola"]:
+        vettore = shuffle_espressione(vettore)
+    risultato = calcolo_totale(vettore)
+    testo = "<p>Calcola: " + mostra_espressione(vettore) + "</p>"
+    corrente = vettore
+    passaggi = ["<p>" + mostra_espressione(corrente) + "</p>"]
+    while not (
+        len(corrente) == 1
+        and not corrente[0].get("barrato")
+        and (
+            corrente[0]["tipo"] == "numero"
+            or (
+                corrente[0]["tipo"] == "frac"
+                and corrente[0]["d"] > 1
+                and math.gcd(abs(corrente[0]["n"]), corrente[0]["d"]) == 1
+            )
+        )
+    ):
+        corrente = svolgimento_passo_passo(corrente)
+        passaggi.append("<p>" + mostra_espressione(corrente) + "</p>")
+    soluzione = "".join(passaggi) + "<p>Risultato: " + mat(riga(mn(risultato))) + "</p>"
+    return [testo, soluzione, str(risultato)]
+FINE CODICE
+  FINE ESERCIZIO
+
+FINE LIBRERIA

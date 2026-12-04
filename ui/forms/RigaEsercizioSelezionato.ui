@@ -1,0 +1,255 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>RigaEsercizioSelezionato</class>
+  <widget class="QWidget" name="RigaEsercizioSelezionato">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>420</width>
+        <height>56</height>
+      </rect>
+    </property>
+    <property name="sizePolicy">
+      <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+      </sizepolicy>
+    </property>
+    <property name="font">
+      <font>
+        <family>Sans Serif</family>
+        <pointsize>9</pointsize>
+      </font>
+    </property>
+    <layout class="QHBoxLayout" name="layout">
+      <property name="spacing">
+        <number>6</number>
+      </property>
+      <property name="leftMargin">
+        <number>2</number>
+      </property>
+      <property name="topMargin">
+        <number>2</number>
+      </property>
+      <property name="rightMargin">
+        <number>2</number>
+      </property>
+      <property name="bottomMargin">
+        <number>2</number>
+      </property>
+      <item>
+        <widget class="QWidget" name="area_testo" native="true">
+          <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+              <horstretch>1</horstretch>
+              <verstretch>0</verstretch>
+            </sizepolicy>
+          </property>
+          <property name="minimumSize">
+            <size>
+              <width>80</width>
+              <height>0</height>
+            </size>
+          </property>
+          <layout class="QVBoxLayout" name="layout_testo">
+            <property name="spacing">
+              <number>3</number>
+            </property>
+            <property name="leftMargin">
+              <number>0</number>
+            </property>
+            <property name="topMargin">
+              <number>0</number>
+            </property>
+            <property name="rightMargin">
+              <number>0</number>
+            </property>
+            <property name="bottomMargin">
+              <number>0</number>
+            </property>
+            <item>
+              <widget class="QLabel" name="nome">
+                <property name="sizePolicy">
+                  <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                    <horstretch>0</horstretch>
+                    <verstretch>0</verstretch>
+                  </sizepolicy>
+                </property>
+                <property name="text">
+                  <string />
+                </property>
+                <property name="wordWrap">
+                  <bool>true</bool>
+                </property>
+                <property name="alignment">
+                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+                </property>
+              </widget>
+            </item>
+          </layout>
+        </widget>
+      </item>
+      <item>
+        <widget class="QWidget" name="area_controlli" native="true">
+          <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+            </sizepolicy>
+          </property>
+          <layout class="QHBoxLayout" name="layout_controlli">
+            <property name="spacing">
+              <number>3</number>
+            </property>
+            <property name="leftMargin">
+              <number>0</number>
+            </property>
+            <property name="topMargin">
+              <number>0</number>
+            </property>
+            <property name="rightMargin">
+              <number>0</number>
+            </property>
+            <property name="bottomMargin">
+              <number>0</number>
+            </property>
+            <item>
+              <widget class="QToolButton" name="rimuovi">
+                <property name="minimumSize">
+                  <size>
+                    <width>26</width>
+                    <height>26</height>
+                  </size>
+                </property>
+                <property name="maximumSize">
+                  <size>
+                    <width>26</width>
+                    <height>26</height>
+                  </size>
+                </property>
+                <property name="toolTip">
+                  <string>Rimuovi dalla raccolta</string>
+                </property>
+                <property name="toolButtonStyle">
+                  <enum>Qt::ToolButtonIconOnly</enum>
+                </property>
+                <property name="autoRaise">
+                  <bool>true</bool>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QToolButton" name="su">
+                <property name="minimumSize">
+                  <size>
+                    <width>26</width>
+                    <height>26</height>
+                  </size>
+                </property>
+                <property name="maximumSize">
+                  <size>
+                    <width>26</width>
+                    <height>26</height>
+                  </size>
+                </property>
+                <property name="toolTip">
+                  <string>Sposta su</string>
+                </property>
+                <property name="toolButtonStyle">
+                  <enum>Qt::ToolButtonIconOnly</enum>
+                </property>
+                <property name="autoRaise">
+                  <bool>true</bool>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QToolButton" name="giu">
+                <property name="minimumSize">
+                  <size>
+                    <width>26</width>
+                    <height>26</height>
+                  </size>
+                </property>
+                <property name="maximumSize">
+                  <size>
+                    <width>26</width>
+                    <height>26</height>
+                  </size>
+                </property>
+                <property name="toolTip">
+                  <string>Sposta giu</string>
+                </property>
+                <property name="toolButtonStyle">
+                  <enum>Qt::ToolButtonIconOnly</enum>
+                </property>
+                <property name="autoRaise">
+                  <bool>true</bool>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QSpinBox" name="quantita">
+                <property name="minimumSize">
+                  <size>
+                    <width>64</width>
+                    <height>34</height>
+                  </size>
+                </property>
+                <property name="maximumSize">
+                  <size>
+                    <width>84</width>
+                    <height>40</height>
+                  </size>
+                </property>
+                <property name="sizePolicy">
+                  <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                    <horstretch>0</horstretch>
+                    <verstretch>0</verstretch>
+                  </sizepolicy>
+                </property>
+                <property name="alignment">
+                  <number>130</number>
+                </property>
+                <property name="toolTip">
+                  <string>Numero di esercizi di questa tipologia da inserire nel PDF.</string>
+                </property>
+                <property name="buttonSymbols">
+                  <enum>QAbstractSpinBox::UpDownArrows</enum>
+                </property>
+                <property name="minimum">
+                  <number>1</number>
+                </property>
+                <property name="maximum">
+                  <number>1000</number>
+                </property>
+                <property name="value">
+                  <number>10</number>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QLabel" name="pt">
+                <property name="minimumSize">
+                  <size>
+                    <width>16</width>
+                    <height>0</height>
+                  </size>
+                </property>
+                <property name="text">
+                  <string>es.</string>
+                </property>
+                <property name="alignment">
+                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+                </property>
+              </widget>
+            </item>
+          </layout>
+        </widget>
+      </item>
+    </layout>
+  </widget>
+  <resources />
+  <connections />
+</ui>

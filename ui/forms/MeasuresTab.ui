@@ -1,0 +1,620 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>MeasuresTab</class>
+  <widget class="QWidget" name="QWidget_1">
+    <property name="enabled">
+      <bool>true</bool>
+    </property>
+    <property name="sizePolicy">
+      <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+      </sizepolicy>
+    </property>
+    <property name="minimumSize">
+      <size>
+        <width>0</width>
+        <height>0</height>
+      </size>
+    </property>
+    <property name="maximumSize">
+      <size>
+        <width>16777215</width>
+        <height>16777215</height>
+      </size>
+    </property>
+    <property name="font">
+      <font>
+        <family>Sans Serif</family>
+        <pointsize>9</pointsize>
+      </font>
+    </property>
+    <layout class="QVBoxLayout" name="layout">
+      <property name="spacing">
+        <number>8</number>
+      </property>
+      <item>
+        <layout class="QHBoxLayout" name="riga">
+          <property name="spacing">
+            <number>8</number>
+          </property>
+          <item>
+            <widget class="QLabel" name="QLabel_1">
+              <property name="enabled">
+                <bool>true</bool>
+              </property>
+              <property name="sizePolicy">
+                <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                </sizepolicy>
+              </property>
+              <property name="minimumSize">
+                <size>
+                  <width>0</width>
+                  <height>0</height>
+                </size>
+              </property>
+              <property name="maximumSize">
+                <size>
+                  <width>16777215</width>
+                  <height>16777215</height>
+                </size>
+              </property>
+              <property name="font">
+                <font>
+                  <family>Sans Serif</family>
+                  <pointsize>9</pointsize>
+                </font>
+              </property>
+              <property name="frameShape">
+                <number>0</number>
+              </property>
+              <property name="frameShadow">
+                <number>16</number>
+              </property>
+              <property name="lineWidth">
+                <number>1</number>
+              </property>
+              <property name="midLineWidth">
+                <number>0</number>
+              </property>
+              <property name="text">
+                <string>Tipo</string>
+              </property>
+              <property name="textFormat">
+                <enum>Qt::AutoText</enum>
+              </property>
+              <property name="scaledContents">
+                <bool>false</bool>
+              </property>
+              <property name="alignment">
+                <number>129</number>
+              </property>
+              <property name="wordWrap">
+                <bool>false</bool>
+              </property>
+              <property name="margin">
+                <number>0</number>
+              </property>
+              <property name="indent">
+                <number>-1</number>
+              </property>
+              <property name="openExternalLinks">
+                <bool>false</bool>
+              </property>
+              <property name="textInteractionFlags">
+                <enum>Qt::LinksAccessibleByMouse</enum>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QComboBox" name="type">
+              <property name="enabled">
+                <bool>true</bool>
+              </property>
+              <property name="sizePolicy">
+                <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                </sizepolicy>
+              </property>
+              <property name="minimumSize">
+                <size>
+                  <width>0</width>
+                  <height>0</height>
+                </size>
+              </property>
+              <property name="maximumSize">
+                <size>
+                  <width>16777215</width>
+                  <height>16777215</height>
+                </size>
+              </property>
+              <property name="font">
+                <font>
+                  <family>Sans Serif</family>
+                  <pointsize>9</pointsize>
+                </font>
+              </property>
+              <property name="editable">
+                <bool>false</bool>
+              </property>
+              <property name="currentText">
+                <string>compensative</string>
+              </property>
+              <property name="currentIndex">
+                <number>0</number>
+              </property>
+              <property name="maxVisibleItems">
+                <number>10</number>
+              </property>
+              <property name="maxCount">
+                <number>2147483647</number>
+              </property>
+              <property name="insertPolicy">
+                <enum>QComboBox::InsertAtBottom</enum>
+              </property>
+              <property name="sizeAdjustPolicy">
+                <enum>QComboBox::AdjustToContentsOnFirstShow</enum>
+              </property>
+              <property name="minimumContentsLength">
+                <number>0</number>
+              </property>
+              <property name="iconSize">
+                <size>
+                  <width>16</width>
+                  <height>16</height>
+                </size>
+              </property>
+              <property name="duplicatesEnabled">
+                <bool>false</bool>
+              </property>
+              <property name="frame">
+                <bool>true</bool>
+              </property>
+              <property name="modelColumn">
+                <number>0</number>
+              </property>
+              <property name="labelDrawingMode">
+                <enum>QComboBox::UseStyle</enum>
+              </property>
+              <item>
+                <property name="text">
+                  <string>compensative</string>
+                </property>
+              </item>
+              <item>
+                <property name="text">
+                  <string>dispensative</string>
+                </property>
+              </item>
+            </widget>
+          </item>
+        </layout>
+      </item>
+      <item>
+        <widget class="QLabel" name="informazione">
+          <property name="enabled">
+            <bool>true</bool>
+          </property>
+          <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+            </sizepolicy>
+          </property>
+          <property name="minimumSize">
+            <size>
+              <width>0</width>
+              <height>0</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>16777215</width>
+              <height>16777215</height>
+            </size>
+          </property>
+          <property name="font">
+            <font>
+              <family>Sans Serif</family>
+              <pointsize>9</pointsize>
+            </font>
+          </property>
+          <property name="frameShape">
+            <number>0</number>
+          </property>
+          <property name="frameShadow">
+            <number>16</number>
+          </property>
+          <property name="lineWidth">
+            <number>1</number>
+          </property>
+          <property name="midLineWidth">
+            <number>0</number>
+          </property>
+          <property name="text">
+            <string>Le sigle alfabetiche della colonna Codice sono stabili e univoche: vengono usate anche nell'elenco degli alunni.</string>
+          </property>
+          <property name="textFormat">
+            <enum>Qt::AutoText</enum>
+          </property>
+          <property name="scaledContents">
+            <bool>false</bool>
+          </property>
+          <property name="alignment">
+            <number>129</number>
+          </property>
+          <property name="wordWrap">
+            <bool>true</bool>
+          </property>
+          <property name="margin">
+            <number>0</number>
+          </property>
+          <property name="indent">
+            <number>-1</number>
+          </property>
+          <property name="openExternalLinks">
+            <bool>false</bool>
+          </property>
+          <property name="textInteractionFlags">
+            <enum>Qt::LinksAccessibleByMouse</enum>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <widget class="QTableWidget" name="table">
+          <property name="enabled">
+            <bool>true</bool>
+          </property>
+          <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+            </sizepolicy>
+          </property>
+          <property name="minimumSize">
+            <size>
+              <width>0</width>
+              <height>240</height>
+            </size>
+          </property>
+          <property name="maximumSize">
+            <size>
+              <width>16777215</width>
+              <height>16777215</height>
+            </size>
+          </property>
+          <property name="font">
+            <font>
+              <family>Sans Serif</family>
+              <pointsize>9</pointsize>
+            </font>
+          </property>
+          <property name="frameShape">
+            <number>6</number>
+          </property>
+          <property name="frameShadow">
+            <number>48</number>
+          </property>
+          <property name="lineWidth">
+            <number>1</number>
+          </property>
+          <property name="midLineWidth">
+            <number>0</number>
+          </property>
+          <property name="verticalScrollBarPolicy">
+            <enum>Qt::ScrollBarAsNeeded</enum>
+          </property>
+          <property name="horizontalScrollBarPolicy">
+            <enum>Qt::ScrollBarAsNeeded</enum>
+          </property>
+          <property name="sizeAdjustPolicy">
+            <enum>QAbstractScrollArea::AdjustIgnored</enum>
+          </property>
+          <property name="autoScroll">
+            <bool>true</bool>
+          </property>
+          <property name="autoScrollMargin">
+            <number>16</number>
+          </property>
+          <property name="editTriggers">
+            <enum>QAbstractItemView::DoubleClicked|QAbstractItemView::EditKeyPressed|QAbstractItemView::AnyKeyPressed</enum>
+          </property>
+          <property name="tabKeyNavigation">
+            <bool>true</bool>
+          </property>
+          <property name="showDropIndicator">
+            <bool>true</bool>
+          </property>
+          <property name="dragEnabled">
+            <bool>false</bool>
+          </property>
+          <property name="dragDropOverwriteMode">
+            <bool>true</bool>
+          </property>
+          <property name="dragDropMode">
+            <enum>QAbstractItemView::NoDragDrop</enum>
+          </property>
+          <property name="defaultDropAction">
+            <enum>Qt::IgnoreAction</enum>
+          </property>
+          <property name="alternatingRowColors">
+            <bool>false</bool>
+          </property>
+          <property name="selectionMode">
+            <enum>QAbstractItemView::ExtendedSelection</enum>
+          </property>
+          <property name="selectionBehavior">
+            <enum>QAbstractItemView::SelectItems</enum>
+          </property>
+          <property name="iconSize">
+            <size>
+              <width>-1</width>
+              <height>-1</height>
+            </size>
+          </property>
+          <property name="textElideMode">
+            <enum>Qt::ElideRight</enum>
+          </property>
+          <property name="verticalScrollMode">
+            <enum>QAbstractItemView::ScrollPerItem</enum>
+          </property>
+          <property name="horizontalScrollMode">
+            <enum>QAbstractItemView::ScrollPerItem</enum>
+          </property>
+          <property name="updateThreshold">
+            <number>200</number>
+          </property>
+          <property name="keyboardSearchFlags">
+            <enum>Qt::MatchStartsWith|Qt::MatchWrap</enum>
+          </property>
+          <property name="showGrid">
+            <bool>true</bool>
+          </property>
+          <property name="gridStyle">
+            <enum>Qt::SolidLine</enum>
+          </property>
+          <property name="sortingEnabled">
+            <bool>false</bool>
+          </property>
+          <property name="wordWrap">
+            <bool>true</bool>
+          </property>
+          <property name="cornerButtonEnabled">
+            <bool>true</bool>
+          </property>
+          <property name="rowCount">
+            <number>11</number>
+          </property>
+          <property name="columnCount">
+            <number>3</number>
+          </property>
+          <property name="supportedDragActions">
+            <enum>Qt::CopyAction|Qt::MoveAction</enum>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <layout class="QHBoxLayout" name="azioni">
+          <property name="spacing">
+            <number>8</number>
+          </property>
+          <item>
+            <widget class="QPushButton" name="aggiungi">
+              <property name="enabled">
+                <bool>true</bool>
+              </property>
+              <property name="sizePolicy">
+                <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                </sizepolicy>
+              </property>
+              <property name="minimumSize">
+                <size>
+                  <width>0</width>
+                  <height>0</height>
+                </size>
+              </property>
+              <property name="maximumSize">
+                <size>
+                  <width>16777215</width>
+                  <height>16777215</height>
+                </size>
+              </property>
+              <property name="font">
+                <font>
+                  <family>Sans Serif</family>
+                  <pointsize>9</pointsize>
+                </font>
+              </property>
+              <property name="text">
+                <string>Aggiungi</string>
+              </property>
+              <property name="iconSize">
+                <size>
+                  <width>16</width>
+                  <height>16</height>
+                </size>
+              </property>
+              <property name="checkable">
+                <bool>false</bool>
+              </property>
+              <property name="checked">
+                <bool>false</bool>
+              </property>
+              <property name="autoRepeat">
+                <bool>false</bool>
+              </property>
+              <property name="autoExclusive">
+                <bool>false</bool>
+              </property>
+              <property name="autoRepeatDelay">
+                <number>300</number>
+              </property>
+              <property name="autoRepeatInterval">
+                <number>100</number>
+              </property>
+              <property name="down">
+                <bool>false</bool>
+              </property>
+              <property name="autoDefault">
+                <bool>false</bool>
+              </property>
+              <property name="default">
+                <bool>false</bool>
+              </property>
+              <property name="flat">
+                <bool>false</bool>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QPushButton" name="rimuovi">
+              <property name="enabled">
+                <bool>true</bool>
+              </property>
+              <property name="sizePolicy">
+                <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                </sizepolicy>
+              </property>
+              <property name="minimumSize">
+                <size>
+                  <width>0</width>
+                  <height>0</height>
+                </size>
+              </property>
+              <property name="maximumSize">
+                <size>
+                  <width>16777215</width>
+                  <height>16777215</height>
+                </size>
+              </property>
+              <property name="font">
+                <font>
+                  <family>Sans Serif</family>
+                  <pointsize>9</pointsize>
+                </font>
+              </property>
+              <property name="text">
+                <string>Elimina</string>
+              </property>
+              <property name="iconSize">
+                <size>
+                  <width>16</width>
+                  <height>16</height>
+                </size>
+              </property>
+              <property name="checkable">
+                <bool>false</bool>
+              </property>
+              <property name="checked">
+                <bool>false</bool>
+              </property>
+              <property name="autoRepeat">
+                <bool>false</bool>
+              </property>
+              <property name="autoExclusive">
+                <bool>false</bool>
+              </property>
+              <property name="autoRepeatDelay">
+                <number>300</number>
+              </property>
+              <property name="autoRepeatInterval">
+                <number>100</number>
+              </property>
+              <property name="down">
+                <bool>false</bool>
+              </property>
+              <property name="autoDefault">
+                <bool>false</bool>
+              </property>
+              <property name="default">
+                <bool>false</bool>
+              </property>
+              <property name="flat">
+                <bool>false</bool>
+              </property>
+            </widget>
+          </item>
+          <item>
+            <widget class="QPushButton" name="salva">
+              <property name="enabled">
+                <bool>true</bool>
+              </property>
+              <property name="sizePolicy">
+                <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                </sizepolicy>
+              </property>
+              <property name="minimumSize">
+                <size>
+                  <width>0</width>
+                  <height>0</height>
+                </size>
+              </property>
+              <property name="maximumSize">
+                <size>
+                  <width>16777215</width>
+                  <height>16777215</height>
+                </size>
+              </property>
+              <property name="font">
+                <font>
+                  <family>Sans Serif</family>
+                  <pointsize>9</pointsize>
+                </font>
+              </property>
+              <property name="text">
+                <string>Salva</string>
+              </property>
+              <property name="iconSize">
+                <size>
+                  <width>16</width>
+                  <height>16</height>
+                </size>
+              </property>
+              <property name="checkable">
+                <bool>false</bool>
+              </property>
+              <property name="checked">
+                <bool>false</bool>
+              </property>
+              <property name="autoRepeat">
+                <bool>false</bool>
+              </property>
+              <property name="autoExclusive">
+                <bool>false</bool>
+              </property>
+              <property name="autoRepeatDelay">
+                <number>300</number>
+              </property>
+              <property name="autoRepeatInterval">
+                <number>100</number>
+              </property>
+              <property name="down">
+                <bool>false</bool>
+              </property>
+              <property name="autoDefault">
+                <bool>false</bool>
+              </property>
+              <property name="default">
+                <bool>false</bool>
+              </property>
+              <property name="flat">
+                <bool>false</bool>
+              </property>
+            </widget>
+          </item>
+        </layout>
+      </item>
+    </layout>
+  </widget>
+  <resources />
+  <connections />
+</ui>

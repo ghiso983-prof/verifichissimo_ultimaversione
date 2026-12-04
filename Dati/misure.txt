@@ -1,0 +1,25 @@
+[MISURE COMPENSATIVE]
+A|Calcolatrice|Utilizzo della calcolatrice, anche scientifica se consentito.
+B|Tavola pitagorica|Possibilita di consultare la tavola pitagorica.
+C|Tabelle numeriche|Tabelle di quadrati, cubi, potenze, radici o altre informazioni numeriche utili.
+D|Formulario personalizzato|Possibilita di utilizzare un formulario con le formule necessarie.
+E|Tabelle di conversione|Utilizzo di tabelle per conversioni tra unita di misura.
+F|Tabelle di fisica|Utilizzo di formule, costanti fisiche e valori di riferimento.
+G|Mappe e schemi concettuali|Utilizzo di mappe, schemi o organizzazioni grafiche dei contenuti.
+H|Supporti grafici|Linea dei numeri, piano cartesiano, grafici o rappresentazioni visive.
+I|Supporto digitale|Utilizzo di testi digitali, strumenti di lettura vocale o audio per le consegne, quando consentito.
+J|Impaginazione facilitata|Caratteri leggibili, spaziatura adeguata, consegne ben separate e organizzazione visiva piu chiara.
+K|Schemi procedurali|Schemi sintetici che aiutino a ricordare l'organizzazione delle procedure, senza contenere lo svolgimento completo dell'esercizio.
+
+[MISURE DISPENSATIVE]
+L|Tempo aggiuntivo|Concessione di tempo supplementare per lo svolgimento della verifica.
+M|Riduzione quantitativa|Riduzione del numero di esercizi senza modificare gli obiettivi di apprendimento.
+N|Dispensa dal calcolo mentale|Non richiedere calcoli a mente quando non costituiscono l'obiettivo della verifica.
+O|Dispensa dalla memorizzazione|Possibilita di non memorizzare formule, tabelline o dati che possono essere forniti tramite strumenti compensativi.
+P|Dispensa dalla copiatura|Consegne, dati e testi gia stampati, evitando la necessita di ricopiarli.
+Q|Dispensa dalla rapidita|Non valutare la velocita e non penalizzare lo studente per la lentezza.
+R|Integrazione orale|Possibilita di integrare la verifica scritta con una prova orale o modalità alternativa, quando previsto.
+S|Valutazione dei contenuti|Non penalizzare errori di grafia, scrittura o forma quando non sono oggetto della valutazione.
+T|Consegne semplificate|Consegne piu brevi, chiare e suddivise in passaggi.
+U|Pause durante la verifica|Possibilita di brevi pause durante lo svolgimento, quando previste dal piano individuale.
+V|Differenziato|

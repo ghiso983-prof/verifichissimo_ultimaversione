@@ -1,0 +1,503 @@
+# Guida AI per librerie Verifichissimo
+
+Formato ammesso: `.vlib`. Dichiarare le funzioni condivise in `METODI ESTERNI`, senza copiarne il codice.
+
+Struttura minima:
+```text
+LIBRERIA identificativo
+  NOME "Nome"
+  DESCRIZIONE "Descrizione"
+  VERSIONE 1
+  METODI ESTERNI
+    METODO nome_funzione DA metodi.modulo
+  FINE METODI ESTERNI
+  ESERCIZIO "Nome esercizio"
+    DESCRIZIONE "Descrizione"
+    LIVELLO livellobase
+    DATI
+      parametro = valore
+    FINE DATI
+    CODICE
+def genera(dati):
+    return crea_esercizio(dati["annidata"], dati["modalita"])
+FINE CODICE
+  FINE ESERCIZIO
+FINE LIBRERIA
+```
+
+## metodi/calcoli.py
+### numero
+- Firma: `valore: int | Fraction -> dict`
+- Docstring:
+  Crea un nodo numerico intero oppure un nodo frazionario esatto.
+  
+  Quando il valore e' una ``Fraction`` con denominatore diverso da uno, il
+  nodo conserva numeratore, denominatore e segno in forma non ridotta, cosi'
+  la frazione puo' essere mostrata prima della semplificazione e ridotta in
+  un passaggio dedicato.
+  
+  Parametri:
+      valore: int | Fraction - Numero intero oppure frazione esatta.
+  
+  Restituisce:
+      dict - Nodo ``numero`` per gli interi, nodo ``frac`` per le frazioni.
+  
+  Esempio:
+      numero(Fraction(6, 4)) restituisce {"tipo": "frac", "n": 6, "d": 4, "segno": 1}
+- Dichiarazione: `METODO numero DA metodi.calcoli`
+
+### frazione_nodo
+- Firma: `numeratore: int, denominatore: int, segno: int=1, barrato: bool=False -> dict`
+- Docstring:
+  Crea un nodo frazione senza ridurre numeratore e denominatore.
+  
+  Il nodo conserva i termini originali: la riduzione avviene soltanto nello
+  svolgimento didattico. Il denominatore resta sempre positivo e il segno
+  della frazione e' memorizzato separatamente.
+  
+  Parametri:
+      numeratore: int - Numeratore non negativo della frazione.
+      denominatore: int - Denominatore positivo della frazione.
+      segno: int - Segno della frazione, positivo o negativo.
+      barrato: bool - Se vero il nodo e' gia' destinato alla barratura.
+  
+  Restituisce:
+      dict - Nodo del tipo ``frac`` con chiavi ``n``, ``d`` e ``segno``.
+  
+  Esempio:
+      frazione_nodo(6, 8) restituisce {"tipo": "frac", "n": 6, "d": 8, "segno": 1}
+- Dichiarazione: `METODO frazione_nodo DA metodi.calcoli`
+
+### prodotto
+- Firma: `*fattori: dict -> dict`
+- Docstring:
+  Crea un nodo prodotto a partire dai fattori.
+  
+  Parametri:
+      *fattori: dict - Nodi numerici o composti da moltiplicare.
+  
+  Restituisce:
+      dict - Dizionario del tipo ``prodotto``.
+  
+  Esempio:
+      prodotto(numero(2), numero(-3))
+- Dichiarazione: `METODO prodotto DA metodi.calcoli`
+
+### gruppo
+- Firma: `elementi: list[dict], segno: int=1 -> dict`
+- Docstring:
+  Crea un gruppo di elementi con un segno esterno.
+  
+  Parametri:
+      elementi: list[dict] - Nodi contenuti nel gruppo.
+      segno: int - Segno positivo o negativo del gruppo.
+  
+  Restituisce:
+      dict - Dizionario del tipo ``gruppo``.
+  
+  Esempio:
+      gruppo([numero(2), numero(3)], segno=-1)
+- Dichiarazione: `METODO gruppo DA metodi.calcoli`
+
+### valore_elemento
+- Firma: `elemento: int | Fraction | dict -> int | Fraction`
+- Docstring:
+  Valuta un nodo numerico intero o frazionario in modo esatto.
+  
+  Tutte le operazioni interne usano ``fractions.Fraction``. Il risultato
+  torna a essere un intero soltanto quando il denominatore finale vale uno.
+  
+  Parametri:
+      elemento: int | Fraction | dict - Valore o nodo ``numero``, ``frac``,
+          ``prodotto`` oppure ``gruppo``.
+  
+  Restituisce:
+      int | Fraction - Valore esatto dell'elemento.
+  
+  Esempio:
+      valore_elemento(frazione_nodo(3, 4)) restituisce Fraction(3, 4)
+- Dichiarazione: `METODO valore_elemento DA metodi.calcoli`
+
+### calcolo_totale
+- Firma: `vettore: list[int | Fraction | dict] -> int | Fraction`
+- Docstring:
+  Somma i valori esatti di una sequenza di nodi.
+  
+  Parametri:
+      vettore: list[int | Fraction | dict] - Sequenza di nodi da sommare.
+  
+  Restituisce:
+      int | Fraction - Somma esatta; intero se il denominatore finale e' uno.
+  
+  Esempio:
+      calcolo_totale([numero(2), frazione_nodo(1, 2)]) restituisce Fraction(5, 2)
+- Dichiarazione: `METODO calcolo_totale DA metodi.calcoli`
+
+## metodi/generazione.py
+### denominatori_ammessi
+- Firma: `max_den: int=60 -> list[int]`
+- Docstring:
+  Restituisce i denominatori generabili entro il limite indicato.
+  
+  I denominatori sono potenze di un primo oppure prodotti di due primi
+  distinti, costruiti sui primi di base ``2, 3, 5, 7``. Il valore ``1`` non
+  compare: le frazioni generate restano frazioni proprie o improprie, non
+  interi camuffati.
+  
+  Parametri:
+      max_den: int - Denominatore massimo consentito.
+  
+  Restituisce:
+      list[int] - Denominatori ammessi, ordinati e senza duplicati.
+  
+  Esempio:
+      denominatori_ammessi(12) restituisce [2, 3, 4, 5, 6, 7, 8, 9, 10]
+- Dichiarazione: `METODO denominatori_ammessi DA metodi.generazione`
+
+### genera_denominatore
+- Firma: `max_den: int=60, mcm_corrente: int=1, includi_interi: bool=False -> int`
+- Docstring:
+  Estrae un denominatore ammesso rispettando il minimo comune multiplo.
+  
+  Parametri:
+      max_den: int - Denominatore massimo consentito.
+      mcm_corrente: int - MCM già raggiunto dall'espressione.
+      includi_interi: bool - Se vero ammette anche il denominatore ``1``.
+  
+  Restituisce:
+      int - Denominatore casuale compatibile con i limiti.
+  
+  Esempio:
+      genera_denominatore(20, mcm_corrente=4)
+- Dichiarazione: `METODO genera_denominatore DA metodi.generazione`
+
+### genera_frazione
+- Firma: `max_den: int=60, min_num: int=-9, max_num: int=9, escludi_zero: bool=True, includi_interi: bool=False, mcm_corrente: int=1 -> dict`
+- Docstring:
+  Genera un nodo frazione non ridotto con denominatori controllati.
+  
+  Il numeratore viene estratto con ``casuale_intero`` nell'intervallo
+  richiesto e non può annullare la frazione trasformandola in un intero.
+  Il denominatore proviene da ``genera_denominatore``: è una potenza di un
+  primo oppure il prodotto di due primi, entro ``max_den``. Il nodo conserva
+  numeratore e denominatore originali, così la semplificazione può essere
+  mostrata come passaggio separato.
+  
+  Parametri:
+      max_den: int - Denominatore massimo consentito.
+      min_num: int - Numeratore minimo incluso.
+      max_num: int - Numeratore massimo incluso.
+      escludi_zero: bool - Se vero, evita il numeratore nullo.
+      includi_interi: bool - Se vero, ammette anche denominatori unitari.
+      mcm_corrente: int - MCM già raggiunto dall'espressione.
+  
+  Restituisce:
+      dict - Nodo ``numero`` oppure ``frac`` pronto per un'espressione.
+  
+  Esempio:
+      genera_frazione(max_den=20) restituisce un nodo con ``n``, ``d`` e ``segno``.
+- Dichiarazione: `METODO genera_frazione DA metodi.generazione`
+
+### genera_prodotto_frazioni
+- Firma: `max_den: int=60, min_num: int=-9, max_num: int=9, escludi_zero: bool=True, includi_interi: bool=False, mcm_corrente: int=1 -> dict`
+- Docstring:
+  Genera il prodotto di due frazioni con denominatori controllati.
+  
+  Entrambi i fattori rispettano ``max_den``. Il prodotto viene calcolato in
+  modo esatto con ``Fraction`` e accettato solo se il denominatore ridotto
+  del risultato e l'MCM complessivo restano entro ``max_den``. Inoltre il
+  risultato non deve diventare un intero, salvo richiesta esplicita.
+  
+  Parametri:
+      max_den: int - Limite per i denominatori dei fattori e del prodotto.
+      min_num: int - Numeratore minimo dei fattori.
+      max_num: int - Numeratore massimo dei fattori.
+      escludi_zero: bool - Se vero, evita fattori e prodotti nulli.
+      includi_interi: bool - Se vero, ammette un prodotto intero.
+      mcm_corrente: int - MCM già raggiunto dall'espressione.
+  
+  Restituisce:
+      dict - Nodo ``prodotto`` con due fattori frazionari.
+  
+  Esempio:
+      genera_prodotto_frazioni(max_den=20) restituisce un nodo ``prodotto``.
+- Dichiarazione: `METODO genera_prodotto_frazioni DA metodi.generazione`
+
+### casuale_intero
+- Firma: `minimo: int=-10, massimo: int=10, escludi_zero: bool=True -> int`
+- Docstring:
+  Estrae un intero casuale nell'intervallo richiesto.
+  
+  Parametri:
+      minimo: int - Limite inferiore dell'intervallo.
+      massimo: int - Limite superiore dell'intervallo.
+      escludi_zero: bool - Se vero, evita il valore zero.
+  
+  Restituisce:
+      int - Numero casuale compreso tra minimo e massimo.
+  
+  Esempio:
+      casuale_intero(-5, 5, True)
+- Dichiarazione: `METODO casuale_intero DA metodi.generazione`
+
+### genera_intero
+- Firma: `minimo: int=-10, massimo: int=10, escludi_zero: bool=True -> dict`
+- Docstring:
+  Genera un nodo numero intero casuale.
+  
+  Parametri:
+      minimo: int - Limite inferiore.
+      massimo: int - Limite superiore.
+      escludi_zero: bool - Se vero, evita lo zero.
+  
+  Restituisce:
+      dict - Nodo ``numero`` pronto per un'espressione.
+  
+  Esempio:
+      genera_intero(-5, 5, True)
+- Dichiarazione: `METODO genera_intero DA metodi.generazione`
+
+### genera_prodotto_interi
+- Firma: `minimo: int=-10, massimo: int=10, escludi_zero: bool=True -> dict`
+- Docstring:
+  Genera un prodotto di due nodi interi casuali.
+  
+  Parametri:
+      minimo: int - Limite inferiore dei fattori.
+      massimo: int - Limite superiore dei fattori.
+      escludi_zero: bool - Se vero, evita fattori nulli.
+  
+  Restituisce:
+      dict - Nodo ``prodotto`` con due fattori casuali.
+  
+  Esempio:
+      genera_prodotto_interi(-10, 10, True)
+- Dichiarazione: `METODO genera_prodotto_interi DA metodi.generazione`
+
+### genera_espressione
+- Firma: `rmin: int=-20, rmax: int=20, nmin: int=-10, nmax: int=10, numero_numeri: int=4, numeri_moltiplicati: int=1, escludi_zero: bool=True, risultato: int | Fraction | None=None, tipo_numero: str='interi', max_den: int=60 -> list[dict]`
+- Docstring:
+  Genera una somma di interi o frazioni con risultati controllati.
+  
+  Con ``tipo_numero="interi"`` conserva il generatore storico basato sul
+  termine mancante. Con ``tipo_numero="frazioni"`` usa ``genera_frazione`` e
+  ``genera_prodotto_frazioni`` per i termini casuali; l'eventuale termine di
+  chiusura richiesto da ``risultato`` è calcolato con ``Fraction``. Ogni
+  denominatore rispetta ``max_den`` e l'MCM dell'espressione resta entro il
+  limite.
+  
+  Parametri:
+      rmin: int - Limite inferiore del risultato obiettivo intero.
+      rmax: int - Limite superiore del risultato obiettivo intero.
+      nmin: int - Limite inferiore dei termini casuali.
+      nmax: int - Limite superiore dei termini casuali.
+      numero_numeri: int - Numero complessivo dei termini.
+      numeri_moltiplicati: int - Numero dei prodotti nell'espressione.
+      escludi_zero: bool - Se vero, evita termini e risultati pari a zero.
+      risultato: int | Fraction | None - Risultato desiderato, se impostato.
+      tipo_numero: str - Tipo dei termini: ``interi`` oppure ``frazioni``.
+      max_den: int - Denominatore massimo per la modalità frazioni.
+  
+  Restituisce:
+      list[dict] - Elenco di nodi che forma l'espressione.
+  
+  Esempio:
+      genera_espressione(numero_numeri=4, numeri_moltiplicati=1)
+- Dichiarazione: `METODO genera_espressione DA metodi.generazione`
+
+### genera_annidata
+- Firma: `escludi_zero: bool=True, tipo_numero: str='interi', max_den: int=60 -> list[dict]`
+- Docstring:
+  Genera un'espressione con una parentesi interna valida.
+  
+  In modalità frazioni la parentesi contiene una nuova espressione
+  frazionaria casuale, sempre con denominatori entro ``max_den``.
+  
+  Parametri:
+      escludi_zero: bool - Se vero, evita termini e risultati pari a zero.
+      tipo_numero: str - Tipo dei termini: ``interi`` oppure ``frazioni``.
+      max_den: int - Denominatore massimo per la modalità frazioni.
+  
+  Restituisce:
+      list[dict] - Espressione annidata pronta per lo svolgimento.
+  
+  Esempio:
+      genera_annidata()
+- Dichiarazione: `METODO genera_annidata DA metodi.generazione`
+
+### shuffle_espressione
+- Firma: `vettore: list[dict], ricorsivo: bool=True, mescola_prodotti: bool=True -> list[dict]`
+- Docstring:
+  Restituisce una copia dell'espressione con ordine casuale dei termini.
+  
+  I termini principali vengono mescolati, così come gli elementi dei nodi
+  ``gruppo`` e, se richiesto, i fattori dei nodi ``prodotto``. Ogni nodo
+  viene copiato per non modificare l'originale.
+  
+  Parametri:
+      vettore: list[dict] - Sequenza di nodi da mescolare.
+      ricorsivo: bool - Se vero, mescola anche i nodi annidati.
+      mescola_prodotti: bool - Se vero, mescola i fattori dei prodotti.
+  
+  Restituisce:
+      list[dict] - Nuova sequenza con gli stessi valori ma ordine casuale.
+  
+  Esempio:
+      shuffle_espressione([numero(2), numero(3)], ricorsivo=False)
+- Dichiarazione: `METODO shuffle_espressione DA metodi.generazione`
+
+### crea_esercizio
+- Firma: `annidata: bool=False, modalita: str='totale', tipo_numero: str='interi', mescola: bool=False, max_den: int=60 -> list[str]`
+- Docstring:
+  Crea testo, svolgimento e risultato per un esercizio.
+  
+  Parametri:
+      annidata: bool - Se vero genera un'espressione con parentesi.
+      modalita: str - Una tra ``totale``, ``livelli`` o ``passo``.
+      tipo_numero: str - Tipo dei termini: ``interi`` oppure ``frazioni``.
+      mescola: bool - Se vero mescola ricorsivamente i termini generati.
+      max_den: int - Denominatore massimo per la modalità frazioni.
+  
+  Restituisce:
+      list[str] - Lista con testo, soluzione e risultato testuale.
+  
+  Esempio:
+      crea_esercizio(False, "totale")
+- Dichiarazione: `METODO crea_esercizio DA metodi.generazione`
+
+## metodi/svolgimento.py
+### svolgimento_passo_passo
+- Firma: `v: list[dict] -> list[dict]`
+- Docstring:
+  Effettua una sola trasformazione didattica alla volta.
+  
+  L'ordine è: rimozione dei barrati, segni dei gruppi, semplificazione di una
+  frazione, barratura di una coppia di opposti, un prodotto, chiusura di un
+  gruppo, somma di due termini.
+  
+  Parametri:
+      v: list[dict] - Vettore corrente dell'espressione.
+  
+  Restituisce:
+      list[dict] - Nuovo vettore dopo un unico passaggio.
+  
+  Esempio:
+      svolgimento_passo_passo([numero(2), numero(3)])
+- Dichiarazione: `METODO svolgimento_passo_passo DA metodi.svolgimento`
+
+### svolgimento_stesso_livello
+- Firma: `v: list[dict] -> list[dict]`
+- Docstring:
+  Applica in un passaggio tutte le operazioni dello stesso tipo.
+  
+  Le frazioni vengono semplificate tutte insieme, gli opposti vengono prima
+  barrati tutti e poi rimossi nel passaggio successivo, i prodotti vengono
+  risolti tutti e solo alla fine si eseguono le somme.
+  
+  Parametri:
+      v: list[dict] - Vettore corrente dell'espressione.
+  
+  Restituisce:
+      list[dict] - Nuovo vettore semplificato per livello.
+  
+  Esempio:
+      svolgimento_stesso_livello([numero(2), numero(3)])
+- Dichiarazione: `METODO svolgimento_stesso_livello DA metodi.svolgimento`
+
+## metodi/visualizzazione.py
+### mn
+- Firma: `valore: Any -> str`
+- Docstring:
+  Restituisce un numero MathML, incluse le frazioni esatte.
+  
+  Parametri:
+      valore: Any - Intero, ``Fraction`` o valore convertibile in testo.
+  
+  Restituisce:
+      str - Elemento ``mn`` oppure ``mfrac`` per le frazioni.
+  
+  Esempio:
+      mn(Fraction(3, 4)) restituisce "<mfrac><mn>3</mn><mn>4</mn></mfrac>"
+- Dichiarazione: `METODO mn DA metodi.visualizzazione`
+
+### mo
+- Firma: `valore: Any -> str`
+- Docstring:
+  Restituisce un operatore MathML.
+- Dichiarazione: `METODO mo DA metodi.visualizzazione`
+
+### mat
+- Firma: `contenuto: Any -> str`
+- Docstring:
+  Racchiude il contenuto in un elemento MathML.
+- Dichiarazione: `METODO mat DA metodi.visualizzazione`
+
+### riga
+- Firma: `contenuto: Any -> str`
+- Docstring:
+  Racchiude il contenuto in una riga MathML.
+- Dichiarazione: `METODO riga DA metodi.visualizzazione`
+
+### parentesi
+- Firma: `contenuto: Any -> str`
+- Docstring:
+  Racchiude il contenuto tra parentesi tonde MathML.
+- Dichiarazione: `METODO parentesi DA metodi.visualizzazione`
+
+### frazione
+- Firma: `numeratore: Any, denominatore: Any -> str`
+- Docstring:
+  Costruisce una frazione MathML con ``mfrac``.
+  
+  Parametri:
+      numeratore: Any - Frammento MathML del numeratore.
+      denominatore: Any - Frammento MathML del denominatore.
+  
+  Restituisce:
+      str - Elemento ``mfrac`` completo.
+  
+  Esempio:
+      frazione(mn(3), mn(4)) restituisce "<mfrac><mn>3</mn><mn>4</mn></mfrac>"
+- Dichiarazione: `METODO frazione DA metodi.visualizzazione`
+
+### barrato
+- Firma: `contenuto: Any -> str`
+- Docstring:
+  Barra un intero frammento MathML con uno stile compatibile con Qt.
+  
+  La barra usa ``menclose`` con ``updiagonalstrike`` e uno sfondo CSS inline:
+  Qt WebEngine riconosce l'elemento ma non sempre ne disegna la diagonale, così
+  il gradiente di sfondo garantisce la cancellazione visiva senza inserire
+  elementi HTML dentro ``math``.
+  
+  Parametri:
+      contenuto: Any - Frammento MathML da barrare.
+  
+  Restituisce:
+      str - Frammento racchiuso in ``menclose``.
+  
+  Esempio:
+      barrato(frazione(mn(1), mn(2)))
+- Dichiarazione: `METODO barrato DA metodi.visualizzazione`
+
+### normalizza_matematica_html
+- Firma: `contenuto: Any -> str`
+- Docstring:
+  Normalizza simboli MathML quando il contenuto entra nell'HTML.
+- Dichiarazione: `METODO normalizza_matematica_html DA metodi.visualizzazione`
+
+### mostra_espressione
+- Firma: `vettore: list[dict], contenitore: bool=True -> str`
+- Docstring:
+  Rappresenta una sequenza di nodi interi e frazionari in MathML.
+  
+  Parametri:
+      vettore: list[dict] - Nodi da rappresentare.
+      contenitore: bool - Se vero aggiunge il tag ``math`` esterno.
+  
+  Restituisce:
+      str - Espressione MathML corrispondente.
+  
+  Esempio:
+      mostra_espressione([numero(2), numero(-3)])
+- Dichiarazione: `METODO mostra_espressione DA metodi.visualizzazione`

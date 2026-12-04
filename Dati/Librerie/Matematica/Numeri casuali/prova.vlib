@@ -1,0 +1,64 @@
+LIBRERIA prova
+NOME "prova"
+DESCRIZIONE "Libreria con generatori random e svolgimento per passaggi."
+VERSIONE 1
+METODI ESTERNI
+METODO genera_espressione DA metodi.generazione
+METODO genera_annidata DA metodi.generazione
+METODO shuffle_espressione DA metodi.generazione
+METODO calcolo_totale DA metodi.calcoli
+METODO svolgimento_passo_passo DA metodi.svolgimento
+METODO svolgimento_stesso_livello DA metodi.svolgimento
+METODO mostra_espressione DA metodi.visualizzazione
+METODO mat DA metodi.visualizzazione
+METODO riga DA metodi.visualizzazione
+METODO mn DA metodi.visualizzazione
+FINE METODI ESTERNI
+ESERCIZIO pro
+DESCRIZIONE "pro"
+LIVELLO livellobase
+DATI
+tipo_numero = "frazioni"
+modalita = "livelli"
+annidata = true
+mescola = true
+max_den = 40
+numero_numeri = 4
+numeri_moltiplicati = 1
+FINE DATI
+CODICE
+def genera(dati):
+    import math
+    vettore = (
+        genera_annidata(tipo_numero=dati['tipo_numero'], max_den=dati['max_den'])
+        if dati['annidata'] else
+        genera_espressione(
+            tipo_numero=dati['tipo_numero'],
+            numero_numeri=dati['numero_numeri'],
+            numeri_moltiplicati=dati['numeri_moltiplicati'],
+            max_den=dati['max_den'],
+        )
+    )
+    if dati['mescola']:
+        vettore = shuffle_espressione(vettore)
+    risultato = calcolo_totale(vettore)
+    corrente = vettore
+    passaggi = ['<p>' + mostra_espressione(corrente) + '</p>']
+    passo_fn = svolgimento_stesso_livello if dati.get('modalita') == 'livelli' else svolgimento_passo_passo
+    for _ in range(200):
+        if len(corrente) == 1 and not corrente[0].get('barrato') and (
+            corrente[0].get('tipo') == 'numero'
+            or (corrente[0].get('tipo') == 'frac' and int(corrente[0].get('d', 1)) > 1 and math.gcd(abs(int(corrente[0].get('n', 0))), int(corrente[0].get('d', 1))) == 1)
+        ):
+            break
+        nuovo = passo_fn(corrente)
+        if nuovo == corrente:
+            break
+        corrente = nuovo
+        passaggi.append('<p>' + mostra_espressione(corrente) + '</p>')
+    testo = '<p>Calcola: ' + mostra_espressione(vettore) + '</p>'
+    soluzione = ''.join(passaggi) + '<p>Risultato: ' + mat(riga(mn(risultato))) + '</p>'
+    return [testo, soluzione, str(risultato)]
+FINE CODICE
+FINE ESERCIZIO
+FINE LIBRERIA

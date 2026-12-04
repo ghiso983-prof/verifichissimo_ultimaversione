@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>NamesSelector</class>
+ <widget class="QWidget" name="NamesSelector">
+  <layout class="QVBoxLayout" name="layout">
+   <item>
+    <layout class="QFormLayout" name="form">
+     <item row="0" column="0">
+      <widget class="QLabel" name="labelSorgente">
+       <property name="text"><string>Nominativi</string></property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QComboBox" name="sorgente">
+       <item><property name="text"><string>Nessun nominativo</string></property></item>
+       <item><property name="text"><string>Classe selezionata</string></property></item>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="labelClasse">
+       <property name="text"><string>Classe</string></property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QComboBox" name="classe"/>
+     </item>
+     <item row="2" column="0">
+      <widget class="QLabel" name="labelAssegnazione">
+       <property name="text"><string>Assegnazione</string></property>
+      </widget>
+     </item>
+     <item row="2" column="1">
+      <widget class="QComboBox" name="assegnazione">
+       <item><property name="text"><string>Numerazione crescente</string></property></item>
+       <item><property name="text"><string>Per nome</string></property></item>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

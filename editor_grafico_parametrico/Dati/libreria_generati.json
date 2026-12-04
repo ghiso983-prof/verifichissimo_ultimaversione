@@ -1,0 +1,400 @@
+{
+  "schema": 1,
+  "nome": "Libreria iniziale da Verifichissimo",
+  "oggetti": [
+    {
+      "id": "piano_801a668e85",
+      "tipo": "composto",
+      "categoria": "generato",
+      "nome": "Piano inclinato con blocco e vettori (importato)",
+      "parametri": {
+        "masse": {
+          "seg_2195df8e18": 1.0,
+          "ret_8a3eb65cf5": 1.0,
+          "vet_755627ae84": 1.0,
+          "vet_a8c39a4a5c": 1.0,
+          "vet_7260528bbb": 1.0,
+          "sri_8c59ee2dab": 1.0
+        },
+        "angolo_sorgente_gradi": 30.0,
+        "massa_kg": 1.0,
+        "forze": true,
+        "attrito": false
+      },
+      "punto_rotazione": "centro",
+      "collegamenti": [],
+      "vincoli": [],
+      "componenti": [
+        {
+          "id": "seg_2195df8e18",
+          "tipo": "segmento",
+          "categoria": "generato",
+          "nome": "Piano inclinato",
+          "parametri": {
+            "modalita": "polare",
+            "origine": {
+              "__tipo__": "punto",
+              "x": 70.0,
+              "y": 330.0
+            },
+            "lunghezza": 455.0,
+            "angolo": {
+              "tipo": "parametro",
+              "nome": "angolo_inclinazione"
+            },
+            "t": 0.5
+          },
+          "punto_rotazione": "estremita_1",
+          "collegamenti": [],
+          "vincoli": [],
+          "componenti": [],
+          "provenienza": {
+            "sorgente": "Verifichissimo",
+            "percorso": "C:\\Users\\ghiso\\OneDrive\\Documents\\verifichissimo\\verifichissimo_v8\\Grafica\\fisica.py",
+            "elemento": "piano_inclinato",
+            "modalita": "lettura sola; modulo non eseguito",
+            "adattamento": "componente di piano_inclinato reso parametrico"
+          },
+          "svg_statico": null,
+          "visibile": true,
+          "stile": {}
+        },
+        {
+          "id": "ret_8a3eb65cf5",
+          "tipo": "rettangolo",
+          "categoria": "generato",
+          "nome": "Blocco m=1 kg",
+          "parametri": {
+            "centro": {
+              "__tipo__": "punto",
+              "x": 279.72285729705584,
+              "y": 192.75064434701787
+            },
+            "larghezza": 48.0,
+            "altezza": 32.0,
+            "rotazione": {
+              "tipo": "parametro",
+              "nome": "angolo_inclinazione"
+            },
+            "t": 0.5
+          },
+          "punto_rotazione": "centro",
+          "collegamenti": [],
+          "vincoli": [],
+          "componenti": [],
+          "provenienza": {
+            "sorgente": "Verifichissimo",
+            "percorso": "C:\\Users\\ghiso\\OneDrive\\Documents\\verifichissimo\\verifichissimo_v8\\Grafica\\fisica.py",
+            "elemento": "piano_inclinato",
+            "modalita": "lettura sola; modulo non eseguito",
+            "adattamento": "componente di piano_inclinato reso parametrico"
+          },
+          "svg_statico": null,
+          "visibile": true,
+          "stile": {}
+        },
+        {
+          "id": "vet_755627ae84",
+          "tipo": "vettore",
+          "categoria": "generato",
+          "nome": "Peso P=mg",
+          "parametri": {
+            "origine": {
+              "tipo": "ancoraggio",
+              "oggetto": "ret_8a3eb65cf5",
+              "ancoraggio": "centro"
+            },
+            "lunghezza": 105.0,
+            "angolo": {
+              "tipo": "parametro",
+              "nome": "angolo_peso"
+            },
+            "dimensione_punta": 10.0,
+            "t": 0.5
+          },
+          "punto_rotazione": "origine",
+          "collegamenti": [],
+          "vincoli": [],
+          "componenti": [],
+          "provenienza": {
+            "sorgente": "Verifichissimo",
+            "percorso": "C:\\Users\\ghiso\\OneDrive\\Documents\\verifichissimo\\verifichissimo_v8\\Grafica\\fisica.py",
+            "elemento": "piano_inclinato",
+            "modalita": "lettura sola; modulo non eseguito",
+            "adattamento": "componente di piano_inclinato reso parametrico"
+          },
+          "svg_statico": null,
+          "visibile": true,
+          "stile": {
+            "colore": "#b3261e"
+          }
+        },
+        {
+          "id": "vet_a8c39a4a5c",
+          "tipo": "vettore",
+          "categoria": "generato",
+          "nome": "Reazione normale N",
+          "parametri": {
+            "origine": {
+              "tipo": "ancoraggio",
+              "oggetto": "ret_8a3eb65cf5",
+              "ancoraggio": "centro"
+            },
+            "lunghezza": 72.0,
+            "angolo": {
+              "tipo": "parametro",
+              "nome": "angolo_normale"
+            },
+            "dimensione_punta": 10.0,
+            "t": 0.5
+          },
+          "punto_rotazione": "origine",
+          "collegamenti": [],
+          "vincoli": [],
+          "componenti": [],
+          "provenienza": {
+            "sorgente": "Verifichissimo",
+            "percorso": "C:\\Users\\ghiso\\OneDrive\\Documents\\verifichissimo\\verifichissimo_v8\\Grafica\\fisica.py",
+            "elemento": "piano_inclinato",
+            "modalita": "lettura sola; modulo non eseguito",
+            "adattamento": "componente di piano_inclinato reso parametrico"
+          },
+          "svg_statico": null,
+          "visibile": true,
+          "stile": {
+            "colore": "#16853b"
+          }
+        },
+        {
+          "id": "vet_7260528bbb",
+          "tipo": "vettore",
+          "categoria": "generato",
+          "nome": "Componente parallela mg·senθ",
+          "parametri": {
+            "origine": {
+              "tipo": "ancoraggio",
+              "oggetto": "ret_8a3eb65cf5",
+              "ancoraggio": "centro"
+            },
+            "lunghezza": 78.0,
+            "angolo": {
+              "tipo": "parametro",
+              "nome": "angolo_parallelo"
+            },
+            "dimensione_punta": 10.0,
+            "t": 0.5
+          },
+          "punto_rotazione": "origine",
+          "collegamenti": [],
+          "vincoli": [],
+          "componenti": [],
+          "provenienza": {
+            "sorgente": "Verifichissimo",
+            "percorso": "C:\\Users\\ghiso\\OneDrive\\Documents\\verifichissimo\\verifichissimo_v8\\Grafica\\fisica.py",
+            "elemento": "piano_inclinato",
+            "modalita": "lettura sola; modulo non eseguito",
+            "adattamento": "componente di piano_inclinato reso parametrico"
+          },
+          "svg_statico": null,
+          "visibile": true,
+          "stile": {
+            "colore": "#8e24aa"
+          }
+        },
+        {
+          "id": "sri_8c59ee2dab",
+          "tipo": "sistema_riferimento",
+          "categoria": "generato",
+          "nome": "Assi del blocco",
+          "parametri": {
+            "origine": {
+              "__tipo__": "punto",
+              "x": 279.72285729705584,
+              "y": 192.75064434701787
+            },
+            "lunghezza_asse_x": 65.0,
+            "lunghezza_asse_y": 55.0,
+            "angolo": {
+              "tipo": "parametro",
+              "nome": "angolo_inclinazione"
+            },
+            "dimensione_punta": 10.0,
+            "etichetta_x": "x",
+            "etichetta_y": "y",
+            "t": 0.5
+          },
+          "punto_rotazione": "origine",
+          "collegamenti": [],
+          "vincoli": [
+            {
+              "tipo": "perpendicolarita",
+              "origine": {
+                "oggetto": "sri_8c59ee2dab",
+                "ancoraggio": "asse_x_fine"
+              },
+              "destinazione": {
+                "oggetto": "sri_8c59ee2dab",
+                "ancoraggio": "asse_y_fine"
+              },
+              "valore": null,
+              "attivo": true,
+              "note": "Vincolo permanente: gli assi restano a 90° durante qualsiasi rotazione"
+            }
+          ],
+          "componenti": [],
+          "provenienza": {
+            "sorgente": "Verifichissimo",
+            "percorso": "C:\\Users\\ghiso\\OneDrive\\Documents\\verifichissimo\\verifichissimo_v8\\Grafica\\fisica.py",
+            "elemento": "piano_inclinato",
+            "modalita": "lettura sola; modulo non eseguito",
+            "adattamento": "componente di piano_inclinato reso parametrico"
+          },
+          "svg_statico": null,
+          "visibile": true,
+          "stile": {}
+        }
+      ],
+      "provenienza": {
+        "sorgente": "Verifichissimo",
+        "percorso": "C:\\Users\\ghiso\\OneDrive\\Documents\\verifichissimo\\verifichissimo_v8\\Grafica\\fisica.py",
+        "elemento": "piano_inclinato",
+        "modalita": "lettura sola; modulo non eseguito",
+        "righe": "122",
+        "adattamento": "composto parametrico da piano_inclinato()",
+        "firma_sorgente": "angolo,massa",
+        "codice_sorgente": "def piano_inclinato(\n    angolo: float = 30, massa: float = 1.0, *, forze: bool = True,\n    attrito: bool = False, larghezza: int = 640, altezza: int = 420,\n) -> SVG:\n    \"\"\"Piano inclinato con corpo e forze applicate, da primitive comuni.\"\"\"\n    angolo = max(1.0, min(60.0, float(angolo)))\n    radianti = math.radians(angolo)\n    svg = SVG(larghezza, altezza, f\"Piano inclinato di {angolo:g}° con corpo e forze\")\n    sin_a, cos_a = math.sin(radianti), math.cos(radianti)\n    inizio = (70, 330)\n    lunghezza = 455\n    fine = (inizio[0] + lunghezza * cos_a, inizio[1] - lunghezza * sin_a)\n    svg.linea(24, inizio[1], larghezza - 24, inizio[1], colore=\"#333333\", spessore=1.4)\n    svg.poligono([inizio, fine, (fine[0], inizio[1])], riempimento=\"#f3f3f3\",\n                 colore=\"#555555\", spessore=1.4)\n    # Corpo: rettangolo ruotato sulla diagonale del piano.\n    centro = (inizio[0] + 0.55 * (fine[0] - inizio[0]) - 14 * sin_a,\n              inizio[1] + 0.55 * (fine[1] - inizio[1]) - 14 * cos_a)\n    vertici = [\n        (centro[0] + dx * cos_a - dy * sin_a, centro[1] - dx * sin_a - dy * cos_a)\n        for dx, dy in ((-24, -16), (24, -16), (24, 16), (-24, 16))\n    ]\n    svg.poligono(vertici, riempimento=\"#d9e8f7\", colore=\"#1f5aa6\", spessore=1.6)\n    svg.testo(centro[0], centro[1] + 4, f\"m={massa:g} kg\", dimensione=11, colore=\"#1f5aa6\")\n    if not forze:\n        return svg\n    # Peso, normale e componenti: frecce costruite con la primitiva comune.\n    peso = 105\n    svg.freccia(centro[0], centro[1], centro[0], centro[1] + peso,\n                colore=\"#b3261e\", spessore=2.2)\n    svg.testo(centro[0] + 8, centro[1] + peso - 6, \"P=mg\", colore=\"#b3261e\",\n              ancoraggio=\"start\", dimensione=11)\n    normale = 72\n    svg.freccia(centro[0], centro[1],\n                centro[0] - normale * sin_a, centro[1] - normale * cos_a,\n                colore=\"#16853b\", spessore=2.2)\n    svg.testo(centro[0] - normale * sin_a - 12, centro[1] - normale * cos_a - 6,\n              \"N\", colore=\"#16853b\", dimensione=11)\n    parallela = 78\n    # Componente parallela del peso: diretta verso il basso lungo il piano inclinato.\n    px_par = centro[0] - parallela * cos_a\n    py_par = centro[1] + parallela * sin_a\n    svg.freccia(centro[0], centro[1], px_par, py_par,\n                colore=\"#8e24aa\", spessore=2.2)\n    svg.testo(px_par - 8, py_par + 14,\n              \"mg·senθ\", colore=\"#8e24aa\", ancoraggio=\"end\", dimensione=10)\n    if attrito:\n        px_att = centro[0] + parallela * 0.7 * cos_a\n        py_att = centro[1] - parallela * 0.7 * sin_a\n        svg.freccia(centro[0], centro[1], px_att, py_att,\n                    colore=\"#ef6c00\", spessore=2)\n        svg.testo(px_att + 8, py_att - 6,\n                  \"Fₐ\", colore=\"#ef6c00\", ancoraggio=\"start\", dimensione=10)\n    # Arco indicatore dell'angolo θ al vertice di base del piano inclinato.\n    r_arco = 46.0\n    ax1, ay1 = inizio[0] + r_arco, inizio[1]\n    ax2, ay2 = inizio[0] + r_arco * cos_a, inizio[1] - r_arco * sin_a\n    svg.aggiungi(\n        f\"<path d='M {ax1:.3f},{ay1:.3f} A {r_arco:.3f},{r_arco:.3f} 0 0,0 \"\n        f\"{ax2:.3f},{ay2:.3f}' fill='none' stroke='#333333' stroke-width='1.3'/>\"\n    )\n    meta_a = radianti / 2.0\n    svg.testo(inizio[0] + (r_arco + 14) * math.cos(meta_a),\n              inizio[1] - (r_arco + 14) * math.sin(meta_a) + 4,\n              \"θ\", dimensione=11, colore=\"#333333\")\n    svg.testo(inizio[0] + 8, inizio[1] + 18, f\"θ = {angolo:g}°\", dimensione=12)\n    return svg"
+      },
+      "svg_statico": null,
+      "visibile": true,
+      "stile": {}
+    },
+    {
+      "id": "vet_1f5fc488e9",
+      "tipo": "vettore",
+      "categoria": "generato",
+      "nome": "Vettore con componenti (importato)",
+      "parametri": {
+        "origine": {
+          "__tipo__": "punto",
+          "x": 90.0,
+          "y": 250.0
+        },
+        "lunghezza": 160.0,
+        "angolo": -36.86989764584402,
+        "dimensione_punta": 10.0,
+        "t": 0.5
+      },
+      "punto_rotazione": "origine",
+      "collegamenti": [],
+      "vincoli": [],
+      "componenti": [],
+      "provenienza": {
+        "sorgente": "Verifichissimo",
+        "percorso": "C:\\Users\\ghiso\\OneDrive\\Documents\\verifichissimo\\verifichissimo_v8\\Grafica\\fisica.py",
+        "elemento": "vettore_componenti",
+        "modalita": "lettura sola; modulo non eseguito",
+        "righe": "101",
+        "adattamento": "parametrico dalla firma Python"
+      },
+      "svg_statico": null,
+      "visibile": true,
+      "stile": {}
+    },
+    {
+      "id": "vet_787f28a92f",
+      "tipo": "vettore",
+      "categoria": "generato",
+      "nome": "Freccia dal centro (importata)",
+      "parametri": {
+        "origine": {
+          "__tipo__": "punto",
+          "x": 0.0,
+          "y": 0.0
+        },
+        "lunghezza": 60.0,
+        "angolo": 0.0,
+        "dimensione_punta": 10.0,
+        "t": 0.5
+      },
+      "punto_rotazione": "origine",
+      "collegamenti": [],
+      "vincoli": [],
+      "componenti": [],
+      "provenienza": {
+        "sorgente": "Verifichissimo",
+        "percorso": "C:\\Users\\ghiso\\OneDrive\\Documents\\verifichissimo\\verifichissimo_v8\\Grafica\\fisica.py",
+        "elemento": "freccia_da_centro",
+        "modalita": "lettura sola; modulo non eseguito",
+        "righe": "11",
+        "adattamento": "parametrico dalla firma Python"
+      },
+      "svg_statico": null,
+      "visibile": true,
+      "stile": {}
+    },
+    {
+      "id": "vet_dedbc6466d",
+      "tipo": "vettore",
+      "categoria": "generato",
+      "nome": "Vettore cartesiano (importato)",
+      "parametri": {
+        "origine": {
+          "__tipo__": "punto",
+          "x": 0.0,
+          "y": 0.0
+        },
+        "lunghezza": 160.0,
+        "angolo": -36.86989764584402,
+        "dimensione_punta": 10.0,
+        "t": 0.5
+      },
+      "punto_rotazione": "origine",
+      "collegamenti": [],
+      "vincoli": [],
+      "componenti": [],
+      "provenienza": {
+        "sorgente": "Verifichissimo",
+        "percorso": "C:\\Users\\ghiso\\OneDrive\\Documents\\verifichissimo\\verifichissimo_v8\\Grafica\\cartesio.py",
+        "elemento": "vettore",
+        "modalita": "lettura sola; modulo non eseguito",
+        "righe": "350",
+        "adattamento": "parametrico dalla firma Python"
+      },
+      "svg_statico": null,
+      "visibile": true,
+      "stile": {}
+    },
+    {
+      "id": "vet_db8e8f634c",
+      "tipo": "vettore",
+      "categoria": "generato",
+      "nome": "Freccia (importata)",
+      "parametri": {
+        "origine": {
+          "__tipo__": "punto",
+          "x": 0.0,
+          "y": 0.0
+        },
+        "lunghezza": 100.0,
+        "angolo": 0.0,
+        "dimensione_punta": 10.0,
+        "t": 0.5
+      },
+      "punto_rotazione": "origine",
+      "collegamenti": [],
+      "vincoli": [],
+      "componenti": [],
+      "provenienza": {
+        "sorgente": "Verifichissimo",
+        "percorso": "C:\\Users\\ghiso\\OneDrive\\Documents\\verifichissimo\\verifichissimo_v8\\Grafica\\svg.py",
+        "elemento": "freccia",
+        "modalita": "lettura sola; modulo non eseguito",
+        "righe": "139",
+        "adattamento": "parametrico dalla firma Python"
+      },
+      "svg_statico": null,
+      "visibile": true,
+      "stile": {}
+    }
+  ]
+}

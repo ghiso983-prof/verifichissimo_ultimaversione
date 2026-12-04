@@ -1,0 +1,89 @@
+LIBRERIA somme_prodotti_interi_modello_estendibile
+  NOME "Somme e prodotti di interi"
+  DESCRIZIONE "Espressioni numeriche con somme, prodotti e parentesi, predisposte per l'estensione a frazioni e polinomi."
+  VERSIONE 1
+
+  METODI ESTERNI
+    METODO genera_espressione DA metodi.generazione
+    METODO crea_esercizio DA metodi.generazione
+  FINE METODI ESTERNI
+
+  ESERCIZIO Calcolo immediato
+    DESCRIZIONE "Calcola un'espressione con somme algebriche e prodotti di numeri interi."
+    LIVELLO livellobase
+    DATI
+      annidata = false
+      modalita = "totale"
+    FINE DATI
+    CODICE
+def genera(dati):
+    return crea_esercizio(dati["annidata"], dati["modalita"])
+FINE CODICE
+  FINE ESERCIZIO
+
+  ESERCIZIO Priorità delle operazioni
+    DESCRIZIONE "Svolgi per livelli un'espressione con somme algebriche e prodotti."
+    LIVELLO livellobase
+    DATI
+      annidata = false
+      modalita = "livelli"
+    FINE DATI
+    CODICE
+def genera(dati):
+    return crea_esercizio(dati["annidata"], dati["modalita"])
+FINE CODICE
+  FINE ESERCIZIO
+
+  ESERCIZIO Calcolo passo passo
+    DESCRIZIONE "Svolgi un'espressione mostrando una sola operazione per passaggio."
+    LIVELLO livellobase
+    DATI
+      annidata = false
+      modalita = "passo"
+    FINE DATI
+    CODICE
+def genera(dati):
+    return crea_esercizio(dati["annidata"], dati["modalita"])
+FINE CODICE
+  FINE ESERCIZIO
+
+  ESERCIZIO Calcolo con parentesi
+    DESCRIZIONE "Calcola un'espressione che contiene una parentesi con somme e prodotti."
+    LIVELLO livellobase
+    DATI
+      annidata = true
+      modalita = "totale"
+    FINE DATI
+    CODICE
+def genera(dati):
+    return crea_esercizio(dati["annidata"], dati["modalita"])
+FINE CODICE
+  FINE ESERCIZIO
+
+  ESERCIZIO Parentesi e priorità
+    DESCRIZIONE "Svolgi per livelli un'espressione con somme, prodotti e una parentesi."
+    LIVELLO livellobase
+    DATI
+      annidata = true
+      modalita = "livelli"
+    FINE DATI
+    CODICE
+def genera(dati):
+    return crea_esercizio(dati["annidata"], dati["modalita"])
+FINE CODICE
+  FINE ESERCIZIO
+
+  ESERCIZIO Parentesi passo passo
+    DESCRIZIONE "Svolgi un'espressione con parentesi mostrando una sola operazione per passaggio."
+    LIVELLO livellobase
+    DATI
+      annidata = true
+      modalita = "passo"
+    FINE DATI
+    CODICE
+def genera(dati):
+    return crea_esercizio(dati["annidata"], dati["modalita"])
+FINE CODICE
+  FINE ESERCIZIO
+
+FINE LIBRERIA

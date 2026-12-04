@@ -1,0 +1,15 @@
+CHECKPOINT AUDIT VERIFICHISSIMO V9
+Ultimo aggiornamento: 2026-11-29 22:42
+
+STATO NUCLEI:
+[DONE] 1. Creazione copia V9 da V8 (V7 e V8 intatte) e ricostruzione architettura.
+[DONE] 2. Priorita Alta — Risolutore equazioni frazionarie (Casi A, B, C, radici irrazionali quadratiche, non_risolvibile, non_valida per denominatore nullo, protocollo_frazionaria). Test: test_equazioni_fratte_v9.py (6/6 OK).
+[DONE] 3. Nucleo polinomiale — Regressione verificata con verifica_nucleo_polinomiale_v8.py (79/79 OK). Nessuna modifica effettuata a polynomial.py.
+[DONE] 4. Studio del segno con radici irrazionali quadratiche — Corretto in Frazioni/risolutori.py e Grafica/retta.py + Grafica/svg.py. Test: test_audit_completo_v9.py (OK).
+[DONE] 5. Altri algoritmi matematici (sistemi, 1/2 grado, protocolli, metodi pubblici) — Verificati (verifica_metodi_pubblici_v8.py: 54/54 OK; mat_A..mat_H: OK).
+[DONE] 6. Algoritmi fisici (fis_f01..fis_f15, Grafica/fisica.py) — Verificati e coerenti (test_audit_completo_v9.py: OK).
+[DONE] 7. Rapporto finale RAPPORTO_AUDIT_ALGORITMI_V9.txt generato.
+
+PROSSIMO INTERVENTO EVENTUALE (OPZIONALE):
+- Eseguire verifica_mcm_v8.py / verifica_studio_segni_v8.py fuori sandbox o saltando la stampa PDF Edge headless se si vuole rigenerare i relativi PDF.
+- Audit dettagliato delle eventuali funzioni legacy residue in metodi/metodi.py non toccate da verifica_metodi_pubblici_v8.py.

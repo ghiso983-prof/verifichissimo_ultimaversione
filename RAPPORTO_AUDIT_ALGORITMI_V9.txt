@@ -1,0 +1,88 @@
+# RAPPORTO AUDIT ALGORITMI — VERIFICHISSIMO V9
+Data: 2026-11-29
+
+## 1. Architettura ricostruita
+La cartella di lavoro `verifichissimo_v9` è stata creata come copia pulita di `verifichissimo_v8` (escludendo `.venv`, `__pycache__`, `Temp`, `Output`, `.opencode`), lasciando intatte `verifichissimo_v7` e `verifichissimo_v8`.
+- **Motore simbolico (`Motore/`)**: `nodi.py` (AST esatto con `Fraction`), `parser.py`, `espressioni.py`, `trasformazioni.py`, `forma_normale.py`, `equazioni.py`, `protocolli.py`, `mathml.py`, `compatibilita.py`.
+- **Frazioni e risolutori (`Frazioni/`)**: `polynomial.py` (nucleo polinomiale esatto: `Polinomio`, `scomponi`, `mcd`, `mcm`, `mcm_strutturato`), `frazione.py` (`FrazioneAlgebrica`), `risolutori.py` (`risolvi_equazione_fratta`, `studia_segno`, `risolvi_sistema`, `NumeroQuadratico`).
+- **Motore grafico (`Grafica/`)**: `svg.py`, `cartesio.py`, `retta.py`, `studio_segno.py`, `tabella_segni.py`, `fisica.py`, `figure.py`, `catalogo.py`.
+- **Librerie esercizi (`metodi/`)**: `metodi.py`, `collaudo_v8_matematica.py` (`mat_A..mat_H`), `collaudo_v8_fisica.py` (`fis_f01..fis_f15`), `collaudo_v8_famiglie.py`.
+- **Impaginazione e PDF (`Impaginazione/`)**: `generatore_pdf.py` (HTML + MathML + SVG inline, conversione PDF via Edge/Chrome headless o Qt WebEngine).
+
+## 2. Elenco completo degli algoritmi individuati
+- Matematica: frazioni numeriche, frazioni algebriche (`FrazioneAlgebrica`), polinomi (`Polinomio`), scomposizione (`scomponi`), MCD/MCM (`mcd`, `mcm`, `mcm_strutturato`), equazioni 1°/2° grado (`equazioni.py`, `protocolli.py`), equazioni frazionarie (`risolvi_equazione_fratta`, `protocollo_frazionaria`), disequazioni e studio del segno (`studia_segno`), sistemi lineari (`risolvi_sistema`), semplificazioni AST (`trasformazioni.py`).
+- Fisica (`collaudo_v8_fisica.py`, `Grafica/fisica.py`): F01–F04 piano orizzontale (con/senza attrito, forza inclinata su/giù), F05–F06 macchina di Atwood, F07–F08 tavolo + massa sospesa, F09–F10 due corpi collegati, F11–F13 piano inclinato (senza attrito, discesa/salita con attrito), F14–F15 ascensore (accelerazione su/giù), diagrammi corpo libero e vettori.
+
+## 3. Algoritmi esaminati
+- Risolutore equazioni frazionarie (`Frazioni/risolutori.py`, `Motore/equazioni.py`, `Motore/protocolli.py`)
+- Frazione algebrica e denominatore nullo (`Frazioni/frazione.py`)
+- Studio del segno (`Frazioni/risolutori.py`, `Grafica/retta.py`, `Grafica/svg.py`)
+- Nucleo polinomiale (`Frazioni/polynomial.py` — sola verifica di regressione, non modificato)
+- Sistemi lineari, equazioni 1°/2° grado e protocolli (`Frazioni/risolutori.py`, `Motore/protocolli.py`)
+- Algoritmi fisici F01–F15 (`metodi/collaudo_v8_fisica.py`, `Grafica/fisica.py`)
+
+## 4. Algoritmi effettivamente collaudati
+- **Verificati e corretti**: `risolvi_equazione_fratta`, `protocollo_frazionaria`, `FrazioneAlgebrica.da_testo`, `studia_segno` (incluso caso con radici quadratiche irrazionali), `risolvi_sistema`, `protocollo_primo_grado`, `protocollo_secondo_grado`, `Polinomio` (79 controlli di regressione), metodi pubblici `metodi.py` (54 controlli), generatori `mat_A..mat_H` e `fis_f01..fis_f15`, `Grafica.fisica.piano_inclinato`.
+- **Collaudo parziale / interrotto per timeout esterno**: `verifica_mcm_v8.py` e `verifica_studio_segni_v8.py` si sono bloccati nella fase di stampa PDF via `msedge.exe --headless=new` (timeout 180s).
+
+## 5. Difetti individuati
+1. `risolvi_equazione_fratta`: mancata gestione delle radici irrazionali quadratiche (es. `(x^2-2)/(x+1)=0` -> restituiva `impossibile`; `(x^3-2x)/(x+1)=0` -> restituiva solo `x=0`).
+2. `risolvi_equazione_fratta`: confusione tra equazioni impossibili e non risolvibili esattamente per fattori di grado >= 3 senza radici razionali (`(x^3-2)/(x-1)=0` -> `impossibile`).
+3. `protocollo_frazionaria`: per `stato` in `("identita", "ammissibili")` (es. `0/(x-1)=0`) stampava erroneamente `"nessuna soluzione ammissibile"` e `x ∈ ∅`.
+4. `da_espressione` / `risolvi_equazione_fratta` / `FrazioneAlgebrica.da_testo`: denominatore identicamente nullo (`1/0=0`, `x/(x-x)`) non distinto come `non_valida` / `ZeroDivisionError`.
+5. `studia_segno`: mancata gestione delle radici irrazionali quadratiche (`(x^2-2)/(x+1)>0` -> restituiva `sol: []` anziché `(-√2; -1) ∪ (√2; +∞)`).
+6. `Motore/equazioni.py`: `Equazione.risolvi()` assumeva che tutte le soluzioni di `risolvi_equazione_fratta` fossero `Fraction` con `.numerator/.denominator`.
+
+## 6. Esempi che riproducono i difetti
+- Caso A: `(x^2-2)/(x+1)=0` -> atteso `x=-√2, x=√2`.
+- Caso B: `(x^3-2*x)/(x+1)=0` -> atteso `x=-√2, x=0, x=√2` con `x≠-1`.
+- Caso C: `0/(x-1)=0` -> atteso `ammissibili` (`ℝ\{1}`), senza `"nessuna soluzione ammissibile"`.
+- `(x^3-2)/(x-1)=0` -> atteso `non_risolvibile` (non `impossibile`).
+- `1/0=0` -> atteso `non_valida` (`denominatore identicamente nullo`).
+- `(x^2-2)/(x+1)>0` -> atteso `(-√2; -1) ∪ (√2; +∞)`.
+
+## 7. Causa di ciascun problema
+- `risolvi_equazione_fratta` e `studia_segno` usavano esclusivamente `Polinomio.radici_razionali()` invece di scomporre via `fattori()` e risolvere esattamente anche i fattori di grado 2 con discriminante positivo non quadrato perfetto.
+- `protocollo_frazionaria` controllava `if soluzioni:` senza distinguere `stato in ("identita", "ammissibili", "non_risolvibile")`.
+- `da_espressione` restituiva `None` per divisore nullo senza distinguere l'errore di dominio da un'espressione non polinomiale.
+
+## 8. File e funzioni modificati
+- `Frazioni/risolutori.py`: aggiunti `_DenominatoreNulloError`, `_semplifica_radice_intera`, `_semplifica_radice_frazionaria`, `NumeroQuadratico`, `_radici_esatte_polinomio`, `_confronta_reale`, `_campione_razionale_tra`, `_valuta_nodo_esatto`; aggiornati `da_espressione`, `_valori_originari`, `risolvi_equazione_fratta`, `studia_segno`.
+- `Frazioni/frazione.py`: controllo denominatore identicamente nullo in `FrazioneAlgebrica.da_testo`.
+- `Motore/equazioni.py`: gestione di `Fraction` e `NumeroQuadratico` in `Equazione.risolvi()`.
+- `Motore/protocolli.py`: gestione di `identita`, `ammissibili`, `non_risolvibile` e formattazione `NumeroQuadratico` in `protocollo_frazionaria()`.
+- `Grafica/svg.py` e `Grafica/retta.py`: supporto a valori `NumeroQuadratico` tramite `valore_approssimato()` e `_a_float()`.
+- Nuovi test: `tests/test_equazioni_fratte_v9.py`, `tests/test_audit_completo_v9.py`.
+
+## 9. Descrizione delle correzioni
+Introdotta aritmetica esatta su estensioni quadratiche `a + b√r` (`NumeroQuadratico`) per rappresentare, confrontare e verificare nell'equazione originaria le radici quadratiche irrazionali senza floating point, mantenendo `Fraction` per le radici razionali. Aggiornati `risolvi_equazione_fratta`, `studia_segno`, `protocollo_frazionaria` ed `Equazione.risolvi()`.
+
+## 10. Test eseguiti
+- `tests/test_equazioni_fratte_v9.py`: 6/6 test superati (dopo verifica del fallimento 6/6 pre-correzione).
+- `tests/test_audit_completo_v9.py`: 4/4 test superati (casi obbligatori A/B/C, studio segno irrazionale, sistemi/protocolli, fisica F01–F15 + diagramma piano inclinato).
+- `tests/verifica_nucleo_polinomiale_v8.py`: 79/79 controlli superati, 0 errori.
+- `tests/verifica_metodi_pubblici_v8.py`: 54/54 richieste coperte, OK.
+- Esecuzione diretta di tutti i generatori `fis_f01..fis_f15` e `mat_A..mat_H`: tutti OK.
+
+## 11. Comandi utilizzati
+- `verifichissimo_v8\.venv\Scripts\python.exe verifichissimo_v9\tests\test_equazioni_fratte_v9.py -v`
+- `verifichissimo_v8\.venv\Scripts\python.exe verifichissimo_v9\tests\test_audit_completo_v9.py -v`
+- `verifichissimo_v8\.venv\Scripts\python.exe verifichissimo_v9\tests\verifica_nucleo_polinomiale_v8.py`
+- `verifichissimo_v8\.venv\Scripts\python.exe verifichissimo_v9\tests\verifica_metodi_pubblici_v8.py`
+
+## 12. Risultati dei test
+Tutti i test unitari e di regressione eseguiti su V9 dopo le ultime modifiche hanno dato esito **OK (0 errori, 0 fallimenti)**.
+
+## 13. Regressioni controllate
+Nessuna regressione rilevata su `Polinomio`, `FrazioneAlgebrica`, `metodi.py`, equazioni razionali di 1°/2° grado, sistemi e generatori fisici.
+
+## 14. Problemi ancora aperti
+- La stampa PDF tramite `msedge.exe --headless=new` invocata da `verifica_mcm_v8.py` e `verifica_studio_segni_v8.py` è andata in timeout (180s) nell'ambiente sandbox; non è un difetto matematico del motore ma un limite dell'esecuzione browser headless in sandbox.
+- `verifica_regressioni_istruzioni.py` richiede i file HTML pre-generati in `Output/` (`test_collaudo_v8_frazioni.html`, ecc.) che non erano presenti nella copia pulita V9.
+
+## 15. Algoritmi non ancora esaminati
+- Esame riga-per-riga delle funzioni legacy storiche dentro `metodi/metodi.py` (66 KB) non coperte direttamente dai 54 test pubblici di `verifica_metodi_pubblici_v8.py`.
+- Eventuali librerie JSON aggiuntive non esercitate dai generatori `collaudo_v8_*`.
+
+## 16. Eventuali limiti di quota o permessi incontrati
+Nessun limite di quota incontrato; timeout di Edge headless in sandbox durante `verifica_mcm_v8.py` / `verifica_studio_segni_v8.py`.
